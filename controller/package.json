@@ -1,0 +1,10 @@
+{
+  "name": "startup-cpu-boost-controller",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "From-scratch mutating admission webhook + in-place resize controller for startup CPU boost",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

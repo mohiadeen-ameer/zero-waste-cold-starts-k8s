@@ -1,0 +1,12 @@
+# Local kind cluster config for the Zero-Waste Cold Starts proof of concept.
+# Enables the Kubernetes In-Place Pod Vertical Scaling feature gate, which is
+# required for the pods/resize subresource on clusters older than v1.33.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+featureGates:
+  InPlacePodVerticalScaling: true
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.34.0
+  - role: worker
+    image: kindest/node:v1.34.0

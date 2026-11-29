@@ -1,0 +1,22 @@
+# Boost policy: inflate the CPU of pods labeled `boost: java-startup` from
+# their steady-state baseline (500m) to 2000m during startup, then release the
+# boost the moment the pod's Ready condition becomes True.
+apiVersion: scaling.example.com/v1alpha1
+kind: StartupCPUBoost
+metadata:
+  name: java-startup-boost
+  namespace: demo
+spec:
+  selector:
+    matchLabels:
+      boost: java-startup
+  resourcePolicy:
+    containerPolicies:
+      - containerName: app
+        cpu:
+          request: "2000m"
+          limit: "2000m"
+  durationPolicy:
+    podCondition:
+      type: Ready
+      status: "True"

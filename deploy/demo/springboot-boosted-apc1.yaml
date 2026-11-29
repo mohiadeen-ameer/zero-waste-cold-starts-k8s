@@ -1,0 +1,43 @@
+# Boosted + -XX:ActiveProcessorCount=1: used to MEASURE the JVM guidance trade-off.
+# Everything else identical to springboot-boosted.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-boosted-apc1
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: springboot-boosted-apc1
+  template:
+    metadata:
+      labels:
+        app: springboot-boosted-apc1
+        boost: java-startup
+    spec:
+      containers:
+        - name: app
+          image: springboot-demo:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DEMO_SEED_CUSTOMERS
+              value: "2000000"
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:ActiveProcessorCount=1"
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 1
+            timeoutSeconds: 3
+            failureThreshold: 300
