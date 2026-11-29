@@ -112,7 +112,7 @@ inflated *request* (correct scheduler/HPA/autoscaler accounting) plus the automa
 Ready. No restarts, no evictions.
 
 **Python AI (spaCy NLP, FastAPI):** 18.3 s boosted vs 30.7 s control (~1.7×) — same startup spike,
-smaller gain because Python's GIL caps parallelism.
+smaller gain, possibly because Python's GIL caps parallelism.
 
 ## Production guardrails
 

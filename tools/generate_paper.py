@@ -324,9 +324,10 @@ P("The limit does most of the work; the inflated request does the rest. A Bursta
   "inflated request (so the scheduler, HPA, and Cluster Autoscaler correctly account for the burst) "
   "plus the automatic revert to the steady-state limit once Ready.")
 P("The same boost on a real Python AI service (FastAPI + spaCy, loading en_core_web_sm and warming "
-  "20,000 documents) gives the same pattern: 18.3 s boosted vs 30.7 s control (~1.7x). Python's GIL "
-  "caps parallelism, so the boost mostly removes CFS throttling rather than parallelizing the work — a "
-  "smaller but real speedup than the JVM's ~3x.")
+  "20,000 documents) gives the same pattern: 18.3 s boosted vs 30.7 s control (~1.7x). A possible "
+  "explanation is Python's GIL (nlp.pipe runs a single process by default): the boost mostly removes "
+  "CFS throttling rather than parallelizing the work — a smaller but real speedup than the JVM's ~3x. "
+  "This run does not isolate the GIL as the cause.")
 
 H("6.4 What the JVM actually saw", 2)
 P("The real JVM's Runtime.availableProcessors() — the value OpenJDK derives from the cgroup cpu.max "

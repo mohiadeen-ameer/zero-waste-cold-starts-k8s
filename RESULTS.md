@@ -60,16 +60,22 @@ under-reports the burst to the scheduler.
 ## AI (Python spaCy NLP) validation
 
 The same boost was applied to a **real Python AI inference service** — FastAPI + spaCy
-(`en_core_web_sm`), loading the model and warming up 20,000 documents before ready.
+(`en_core_web_sm` 3.8.0), loading the model and warming up 20,000 documents before ready. Environment:
+kind (Kubernetes v1.34.0, containerd 2.1.3), N=3 per variant.
 
 | Variant | CPU during startup | Time to Ready (pod) | App boot time |
 | --- | --- | --- | --- |
-| Boosted (500m → 2000m → 500m) | 2000m (2 vCPU) | **mean 18.3 s** (median 17.0, σ 4.2) | mean 16.8 s |
-| Control (500m) | 500m (0.5 vCPU) | **mean 30.7 s** (median 31.0, σ 1.5) | mean 28.8 s |
+| Boosted (500m → 2000m → 500m) | 2000m (2 vCPU) | **mean 18.3 s** (raw 23.0, 15.0, 17.0) | mean 16.8 s |
+| Control (500m) | 500m (0.5 vCPU) | **mean 30.7 s** (raw 31.0, 29.0, 32.0) | mean 28.8 s |
 
 **Speedup ≈ 1.7×.** The AI workload shows the same startup spike and benefits from the boost, but
-less than the JVM (~3×): spaCy's Python pipeline is largely single-threaded (GIL-bound), so the boost
-mostly removes CFS throttling rather than parallelizing the work.
+less than the JVM (~3×). A *possible* explanation is Python's GIL: spaCy's `nlp.pipe` runs a single
+process by default, so the boost mostly removes CFS throttling rather than parallelizing the work —
+but this run does not isolate the GIL as the cause.
+
+**Caveat:** the warm-up corpus is a controlled set of four repeated templates, not a representative
+production workload. This is one small model on one startup path; a larger model or a real request mix
+may show a different gain.
 
 ## What the JVM actually saw
 

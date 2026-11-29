@@ -354,12 +354,14 @@ s = slide()
 title(s, "Benchmark Results", "Same workload, same 500m baseline — only the boost label differs")
 chart = CategoryChartData()
 chart.categories = ["Boosted\n(500m→2000m→500m)", "Control\n(500m)"]
-chart.add_series("Time to Ready (s)", (20.3, 62.3))
+chart.add_series("Java (Spring Boot)", (20.3, 62.3))
+chart.add_series("AI (spaCy NLP)", (18.3, 30.7))
 gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.4), Inches(1.2), Inches(4.9), Inches(3.7), chart)
-gf.chart.has_legend = False
+gf.chart.has_legend = True
 ser = gf.chart.plots[0].series[0]
 ser.format.fill.solid(); ser.format.fill.fore_color.rgb = GREEN
-ser.points[1].format.fill.solid(); ser.points[1].format.fill.fore_color.rgb = RED
+ser2 = gf.chart.plots[0].series[1]
+ser2.format.fill.solid(); ser2.format.fill.fore_color.rgb = RGBColor(0x44, 0x72, 0xC4)
 card(s, 0.4, 5.0, 4.9, 0.4, "~3.1× (Java) · ~1.7× (Python AI)", fill=GREEN_BG, tc=GREEN, size=11, bold=True)
 rows = [
     ("Metric", "Boosted", "Control"),
