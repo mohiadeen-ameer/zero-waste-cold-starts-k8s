@@ -131,8 +131,8 @@ are explained as we go.
 
 - **Kind** (Kubernetes v1.34.0, containerd 2.1.3): boosted Ready in **20.3 s** (mean of 3, σ 2.3) vs
   control **62.3 s** (σ 2.1) → **~3.1×**, `restartCount = 0`.
-- **Python AI (spaCy NLP, FastAPI)**: boosted Ready in **18.3 s** (σ 4.2) vs control **30.7 s** (σ 1.5)
-  → **~1.7×** — same spike, smaller gain, possibly because of the GIL.
+- **Python AI (spaCy NLP, FastAPI)**: **~1.7×** on kind (18.3 s vs 30.7 s) and **~1.8×** on OpenShift
+  Local (20.0 s vs 36.3 s) — same spike, smaller gain, possibly because of the GIL.
 - Boost policy: 500m → 2000m, release on `Ready=True`; the real JVM's
   `Runtime.availableProcessors()` reports `2` while boosted and `1` for control.
 - **Scope:** validated on kind (single-node lab); not yet on a multi-node
