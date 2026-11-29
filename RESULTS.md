@@ -57,6 +57,20 @@ under-reports the burst to the scheduler.
   through the shrink.
 - After the in-place shrink the boosted pod's cgroup is `cpu.max = 50000/100000` (= 500m).
 
+## AI (Python spaCy NLP) validation
+
+The same boost was applied to a **real Python AI inference service** — FastAPI + spaCy
+(`en_core_web_sm`), loading the model and warming up 20,000 documents before ready.
+
+| Variant | CPU during startup | Time to Ready (pod) | App boot time |
+| --- | --- | --- | --- |
+| Boosted (500m → 2000m → 500m) | 2000m (2 vCPU) | **mean 18.3 s** (median 17.0, σ 4.2) | mean 16.8 s |
+| Control (500m) | 500m (0.5 vCPU) | **mean 30.7 s** (median 31.0, σ 1.5) | mean 28.8 s |
+
+**Speedup ≈ 1.7×.** The AI workload shows the same startup spike and benefits from the boost, but
+less than the JVM (~3×): spaCy's Python pipeline is largely single-threaded (GIL-bound), so the boost
+mostly removes CFS throttling rather than parallelizing the work.
+
 ## What the JVM actually saw
 
 The real JVM's `Runtime.availableProcessors()` — the value that sizes GC/JIT/ForkJoin pools

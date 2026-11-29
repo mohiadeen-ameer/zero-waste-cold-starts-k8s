@@ -323,6 +323,11 @@ P("The limit does most of the work; the inflated request does the rest. A Bursta
   "boosted (20.3 s). A high CPU limit alone gets most of the speedup. What the webhook adds is the "
   "inflated request (so the scheduler, HPA, and Cluster Autoscaler correctly account for the burst) "
   "plus the automatic revert to the steady-state limit once Ready.")
+P("The same boost on a real Python AI service (FastAPI + spaCy, loading en_core_web_sm and warming "
+  "20,000 documents) gives the same pattern: 18.3 s boosted vs 30.7 s control (~1.7x). Python's GIL "
+  "caps parallelism, so the boost mostly removes CFS throttling rather than parallelizing the work — a "
+  "smaller but real speedup than the JVM's ~3x.")
+
 H("6.4 What the JVM actually saw", 2)
 P("The real JVM's Runtime.availableProcessors() — the value OpenJDK derives from the cgroup cpu.max "
   "quota to size GC/JIT/ForkJoin pools (ActiveProcessorCount) — reflected the boost:")

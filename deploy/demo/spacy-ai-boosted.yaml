@@ -1,0 +1,41 @@
+# Boosted spaCy NLP (AI) workload: steady-state sized at 500m, labeled for
+# startup boost. The webhook inflates CPU to 2000m; the controller shrinks it back on Ready.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spacy-ai-boosted
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spacy-ai-boosted
+  template:
+    metadata:
+      labels:
+        app: spacy-ai-boosted
+        boost: java-startup
+    spec:
+      containers:
+        - name: app
+          image: spacy-ai:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: WARMUP_DOCS
+              value: "20000"
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 1
+            timeoutSeconds: 3
+            failureThreshold: 300

@@ -12,11 +12,13 @@ cluster:
 images:
 	docker build -t startup-cpu-boost:local controller
 	docker build -t springboot-demo:v1 springboot-demo
+	docker build -t spacy-ai:v1 ai-demo
 
 ## Load the images into the kind cluster
 load:
 	kind load docker-image startup-cpu-boost:local --name $(CLUSTER)
 	kind load docker-image springboot-demo:v1 --name $(CLUSTER)
+	kind load docker-image spacy-ai:v1 --name $(CLUSTER)
 
 ## Deploy CRD, RBAC, controller, TLS cert, and webhook
 deploy:
@@ -38,10 +40,14 @@ demo:
 	kubectl apply -f deploy/demo/springboot-control.yaml
 	kubectl apply -f deploy/demo/springboot-boosted-apc1.yaml
 	kubectl apply -f deploy/demo/springboot-burstable.yaml
+	kubectl apply -f deploy/demo/spacy-ai-boosted.yaml
+	kubectl apply -f deploy/demo/spacy-ai-control.yaml
 	kubectl -n $(DEMO_NS) scale deployment/springboot-boosted --replicas=0
 	kubectl -n $(DEMO_NS) scale deployment/springboot-control --replicas=0
 	kubectl -n $(DEMO_NS) scale deployment/springboot-boosted-apc1 --replicas=0
 	kubectl -n $(DEMO_NS) scale deployment/springboot-burstable --replicas=0
+	kubectl -n $(DEMO_NS) scale deployment/spacy-ai-boosted --replicas=0
+	kubectl -n $(DEMO_NS) scale deployment/spacy-ai-control --replicas=0
 
 ## Benchmark (3 runs each, one at a time)
 bench:
@@ -49,6 +55,8 @@ bench:
 	python3 tools/benchmark.py springboot-control 3
 	python3 tools/benchmark.py springboot-burstable 3
 	python3 tools/benchmark.py springboot-boosted-apc1 3
+	python3 tools/benchmark.py spacy-ai-boosted 3
+	python3 tools/benchmark.py spacy-ai-control 3
 
 ## Watch controller logs
 observe:

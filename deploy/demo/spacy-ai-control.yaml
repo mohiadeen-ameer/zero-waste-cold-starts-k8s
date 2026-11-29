@@ -1,0 +1,39 @@
+# Control spaCy NLP (AI) workload: same image and 500m baseline, no boost label.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spacy-ai-control
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spacy-ai-control
+  template:
+    metadata:
+      labels:
+        app: spacy-ai-control
+    spec:
+      containers:
+        - name: app
+          image: spacy-ai:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: WARMUP_DOCS
+              value: "20000"
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 1
+            timeoutSeconds: 3
+            failureThreshold: 300

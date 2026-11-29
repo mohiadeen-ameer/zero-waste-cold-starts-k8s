@@ -111,6 +111,9 @@ Burstable pod (no webhook) starts in 30.0 s, nearly matching the boosted pod. Th
 inflated *request* (correct scheduler/HPA/autoscaler accounting) plus the automatic revert to 500m on
 Ready. No restarts, no evictions.
 
+**Python AI (spaCy NLP, FastAPI):** 18.3 s boosted vs 30.7 s control (~1.7×) — same startup spike,
+smaller gain because Python's GIL caps parallelism.
+
 ## Production guardrails
 
 - **RBAC** — run the controller in a dedicated namespace under non-root container; grant a

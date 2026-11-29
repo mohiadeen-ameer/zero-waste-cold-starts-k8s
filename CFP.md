@@ -47,11 +47,12 @@ It adapts the startup-CPU-boost pattern popularized by Google's `kube-startup-cp
 using In-Place Pod Vertical Scaling (the `pods/resize` subresource): a mutating webhook injects extra
 vCPU at pod creation, and a controller reverts it once the readiness probe goes green. You will learn
 the feature gate, RBAC setup, the JVM thread-pool trade-off after scale-down, and HPA
-stabilization tuning. We share a measured result on a real Spring Boot workload: a ~3× faster cold
-start (20.3 s vs 62.3 s, mean of 3 runs) with no restarts or evictions.
+stabilization tuning. We share measured results on real workloads: a Spring Boot service (~3× faster
+cold start: 20.3 s vs 62.3 s) and a Python spaCy NLP service (~1.7×: 18.3 s vs 30.7 s), with no
+restarts or evictions.
 
 > **Scope note:** the benchmark is a real Spring Boot (JVM) workload, validated on **kind (Kubernetes
-> 1.34)**. Python AI frameworks show the same startup spike but were not benchmarked. kind is a
+> 1.34)**. The same boost is measured on a real Python NLP (spaCy) service: 18.3 s vs 30.7 s (~1.7×). kind is a
 > lab cluster, not a production multi-node Kubernetes deployment.
 
 ---
@@ -130,6 +131,8 @@ are explained as we go.
 
 - **Kind** (Kubernetes v1.34.0, containerd 2.1.3): boosted Ready in **20.3 s** (mean of 3, σ 2.3) vs
   control **62.3 s** (σ 2.1) → **~3.1×**, `restartCount = 0`.
+- **Python AI (spaCy NLP, FastAPI)**: boosted Ready in **18.3 s** (σ 4.2) vs control **30.7 s** (σ 1.5)
+  → **~1.7×** — same spike, smaller gain because the GIL caps parallelism.
 - Boost policy: 500m → 2000m, release on `Ready=True`; the real JVM's
   `Runtime.availableProcessors()` reports `2` while boosted and `1` for control.
 - **Scope:** validated on kind (single-node lab); not yet on a multi-node
