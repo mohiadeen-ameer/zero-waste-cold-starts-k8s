@@ -77,6 +77,22 @@ but this run does not isolate the GIL as the cause.
 production workload. This is one small model on one startup path; a larger model or a real request mix
 may show a different gain.
 
+## Concurrent-startup test (request-inflation mechanism)
+
+The webhook's *distinct* value — the inflated **request**, not the limit — is what a plain Burstable pod
+lacks. A concurrent test (3 boosted + 3 Burstable pods, 500k seed) confirmed the mechanism:
+
+- **Boosted** pods' CPU request after the webhook: **`2000m`**.
+- **Burstable** pods' CPU request: **`500m`** (same 2000m limit).
+
+Under CPU contention, CFS shares are proportional to the request, so the boosted pods get 4× the CPU
+shares of the Burstable pods — and the scheduler/HPA/Cluster-Autoscaler correctly account for the burst.
+
+**Not measured:** the boot-time difference *under contention*. The local kind cluster runs its API
+server and workloads on the same host, so a full CPU-contention run starved the control plane before
+pods reported Ready. That benchmark needs a multi-node cluster with reserved control-plane CPU and is
+the key next experiment (see `tools/concurrent_benchmark.py`).
+
 ## What the JVM actually saw
 
 The real JVM's `Runtime.availableProcessors()` — the value that sizes GC/JIT/ForkJoin pools
