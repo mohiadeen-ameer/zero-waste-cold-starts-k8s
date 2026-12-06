@@ -77,21 +77,24 @@ but this run does not isolate the GIL as the cause.
 production workload. This is one small model on one startup path; a larger model or a real request mix
 may show a different gain.
 
-## Concurrent-startup test (request-inflation mechanism)
+## Concurrent-startup test (request-inflation under contention)
 
-The webhook's *distinct* value — the inflated **request**, not the limit — is what a plain Burstable pod
-lacks. A concurrent test (3 boosted + 3 Burstable pods, 500k seed) confirmed the mechanism:
+A concurrent test (3 boosted + 3 Burstable pods, 500k seed) on a fresh cluster with the control plane
+CPU-isolated measured the boot-time effect of the inflated request. The webhook confirmed the mechanism
+— boosted pods' request `2000m` vs Burstable `500m` (same 2000m limit) — so the boosted pods get 4× the
+CPU shares under contention.
 
-- **Boosted** pods' CPU request after the webhook: **`2000m`**.
-- **Burstable** pods' CPU request: **`500m`** (same 2000m limit).
+| Group | CPU request during boot | Time to Ready (mean of 3) |
+| --- | --- | --- |
+| Boosted (webhook) | 2000m | **133.3 s** (raw 128, 135, 137) |
+| Burstable (no webhook) | 500m | **139.0 s** (raw 137, 140, 140) |
 
-Under CPU contention, CFS shares are proportional to the request, so the boosted pods get 4× the CPU
-shares of the Burstable pods — and the scheduler/HPA/Cluster-Autoscaler correctly account for the burst.
-
-**Not measured:** the boot-time difference *under contention*. The local kind cluster runs its API
-server and workloads on the same host, so a full CPU-contention run starved the control plane before
-pods reported Ready. That benchmark needs a multi-node cluster with reserved control-plane CPU and is
-the key next experiment (see `tools/concurrent_benchmark.py`).
+**Speedup ≈ 1.04× — no significant difference.** The inflated request did *not* speed up boot under
+this contention: the JPA seeding (inserts + index warming) is **memory/CPU-cache bound**, not raw-CPU
+bound, so 4× the CPU shares don't translate to faster boot. The webhook's value is therefore the
+**scheduler/HPA/Cluster-Autoscaler accounting** (the inflated request reserves CPU for the burst) plus
+**CPU-bound contention** — not memory-bound seeding. For memory-bound startup, plain Burstable (raise
+the limit) is enough. (See `tools/concurrent_benchmark.py`.)
 
 ## What the JVM actually saw
 
