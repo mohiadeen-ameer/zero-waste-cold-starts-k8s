@@ -24,7 +24,7 @@
 | File | What it is |
 | --- | --- |
 | `deliverables/zero-waste-cold-starts-paper.pdf` | Conf42 DevOps 2027 paper (9 sections) |
-| `deliverables/zero-waste-cold-starts-deck.pdf` | 18-slide deck |
+| `deliverables/zero-waste-cold-starts-deck.pdf` | 23-slide deck |
 | `CFP.md` | Conf42 DevOps 2027 session details |
 | `BLOG.md` | Blog post |
 | `README.md` | Project README (with mermaid diagram) |
