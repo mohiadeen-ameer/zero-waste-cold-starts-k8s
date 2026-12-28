@@ -63,7 +63,7 @@ springboot-demo/  Real Spring Boot (JVM) benchmark workload
 deploy/           CRD, RBAC, controller, webhook, boost policy, demo manifests, AWS test cluster
 tools/            Benchmark, summary and deck scripts + live demo observer
 results/          Raw benchmark data (AWS and laptop)
-deliverables/ Conf42 DevOps 2027 paper (.pdf, .docx) and 18-slide deck (.pptx, .pdf)
+deliverables/ Conf42 DevOps 2027 paper and 18-slide deck (.pdf)
 CFP.md        Conf42 DevOps 2027 session details
 BLOG.md       Blog post
 RESULTS.md    Full benchmark results and raw evidence
@@ -81,7 +81,7 @@ make observe   # watch BOOST → RELEASE lifecycle in the controller logs
 ```
 
 See the [paper](deliverables/zero-waste-cold-starts-paper.pdf) and
-[deck](deliverables/zero-waste-cold-starts-deck.pptx) for the full technical write-up.
+[deck](deliverables/zero-waste-cold-starts-deck.pdf) for the full technical write-up.
 
 ## How it works
 

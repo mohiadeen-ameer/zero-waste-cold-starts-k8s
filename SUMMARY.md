@@ -23,8 +23,8 @@
 
 | File | What it is |
 | --- | --- |
-| `deliverables/zero-waste-cold-starts-paper.pdf`, `.docx` | Conf42 DevOps 2027 paper (9 sections) |
-| `deliverables/zero-waste-cold-starts-deck.pptx`, `.pdf` | 18-slide deck with speaker notes |
+| `deliverables/zero-waste-cold-starts-paper.pdf` | Conf42 DevOps 2027 paper (9 sections) |
+| `deliverables/zero-waste-cold-starts-deck.pdf` | 18-slide deck |
 | `CFP.md` | Conf42 DevOps 2027 session details |
 | `BLOG.md` | Blog post |
 | `README.md` | Project README (with mermaid diagram) |
@@ -111,7 +111,7 @@ python3 tools/generate_paper.py
 # deck
 npm install pptxgenjs jszip
 python3 tools/summarize_aws.py --json > aws.json
-node tools/generate_deck.js aws.json deliverables/zero-waste-cold-starts-deck.pptx
+node tools/generate_deck.js aws.json deck.pptx
 # benchmark (after make cluster/images/load/deploy)
 python3 tools/full_benchmark.py results/my-runs.jsonl
 python3 tools/summarize_benchmark.py results/my-runs.jsonl
