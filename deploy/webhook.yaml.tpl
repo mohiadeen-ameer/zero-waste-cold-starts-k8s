@@ -23,7 +23,7 @@ webhooks:
         resources: ["pods"]
         scope: "*"
     # Opt-in per namespace: label a namespace `startup-cpu-boost: enabled` to enable boosting there.
-    # This automatically keeps openshift-*, kube-*, and the controller's own namespace out of scope.
+    # This automatically keeps kube-* and the controller's own namespace out of scope.
     namespaceSelector:
       matchLabels:
         startup-cpu-boost: enabled

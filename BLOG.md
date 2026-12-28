@@ -2,10 +2,9 @@
 
 *How In-Place Pod Vertical Scaling stops you from paying for CPU you only need for 30 seconds.*
 
-A Spring Boot service might peg 3.5 cores for 30 seconds while it scans the classpath, wires beans, and
-lets the JIT warm up, then idle at 0.3 cores for the rest of the day. A PyTorch inference service
-does something similar while it imports Transformers and builds a model graph. That startup spike is
-the most expensive half-minute in your cluster.
+Java and Python services often need far more CPU while they start than while they serve traffic. A Spring
+Boot app scans the classpath, wires beans and warms up the JIT. A Python AI service imports its libraries
+and loads a model. Then both go quiet.
 
 You have a few options, all imperfect. Size for the peak and most of those reserved cores sit idle
 after boot. Size for steady state and the Linux CFS throttles the pod to 0.5 cores during boot, so
@@ -46,44 +45,47 @@ sequenceDiagram
 
 No drain, no eviction, no reconnect storm. The container is never restarted.
 
-## The result, measured on a real Spring Boot app
+## The result, measured on real services
 
-I built an implementation that follows Google's `kube-startup-cpu-boost` pattern (a mutating webhook
-and controller in ~370 lines of dependency-free Node.js) and benchmarked it against a real Spring Boot 3.3.5 (Java 21) + JPA + H2
-service that seeds 2,000,000 reference records and warms an in-memory index at startup, on a local
-`kind` cluster running Kubernetes v1.34.
+I built an implementation that follows Google's `kube-startup-cpu-boost` pattern (a mutating webhook and
+controller in dependency-free Node.js) and ran it 75 times on a local `kind` cluster (Kubernetes v1.34).
+There were two services: a Spring Boot app that seeds 2,000,000 rows at startup, and a Python AI service
+that loads a spaCy model and warms it up.
 
-Three runs each; means reported:
+Mean seconds from pod creation to Ready:
 
-| Workload | CPU during startup | Time to Ready | Restarts |
-| --- | --- | --- | --- |
-| Boosted (500m → 2000m → 500m) | 2 vCPU | **20.3 s** (σ 2.3) | 0 |
-| Control (500m, CFS-throttled) | 0.5 vCPU | **62.3 s** (σ 2.1) | 0 |
+| CPU setting | Java, idle node | Python AI, idle node | Java, busy node | Python AI, busy node |
+| --- | --- | --- | --- | --- |
+| Control (500m) | 53.8 | 28.4 | not run | not run |
+| Limit only (500m request, 2000m limit) | 16.0 | 13.8 | 135.8 | 78.4 |
+| Webhook + resize (2000m, then 500m) | 15.9 | 13.4 | **71.8** | **45.4** |
 
-That is a ~3× faster cold start, and after boot the boosted pod was back at `cpu.max = 50000/100000`
-(500m) with `restartCount = 0`.
+On an idle node, the higher limit does all the work: 3.4× faster for Java, 2.1× for Python. The webhook
+adds nothing. If your nodes always have spare CPU, raise the limit and stop there.
 
-> Scope honesty: validated on kind (Kubernetes 1.34), not a production multi-node cluster.
+On a busy node, the kernel shares CPU by request, so a limit-only pod is stuck with its 500m share. The
+boosted pod asks for 2000m and starts 1.9× faster (Java) or 1.7× faster (Python) than with the limit alone.
 
-There is a detail in those logs worth noting. The JVM logs `Runtime.availableProcessors()`, the value
-OpenJDK uses as its `ActiveProcessorCount` to size GC, JIT, and ForkJoin pools:
+Every boosted pod went back to 500m within about two seconds of Ready, and nothing restarted.
 
-```
-springboot-boosted  seed start: availableProcessors=2   # 2000m boost
-springboot-control  seed start: availableProcessors=1   # 500m
-```
+Python's startup used about one core, so a 1000m limit was enough. Java used about 1.7. Measure yours, and
+set the limit to that number.
+
+> Scope: one laptop with a single worker node, not a production cluster.
 
 ## The gotchas that bite in production
 
-**JVM thread-pool bloat.** OpenJDK reads the cgroup quota at startup to size its thread pools. Boot
-with 2 vCPU and shrink to 0.5, and those pools don't shrink. The usual fix, `-XX:ActiveProcessorCount=<steady-state-cores>`,
-also caps the JVM's parallelism during the boost. In this benchmark it slowed boot (34.3 s vs 20.3 s),
-because even largely single-threaded seeding needs a second core for GC/JIT. Whether that cost is worth
-avoiding post-shrink pool bloat depends on your workload. Measure both.
+**A boost can get stuck.** Kubernetes will not let a resize change a pod's QoS class. I boosted a pod with
+500m / 1000m CPU and equal memory request and limit to 2000m / 2000m. It became Guaranteed, every shrink was
+rejected, and it stayed at 2000m. Check the class before you enable a boost.
 
-**HPA false scale-out.** Boosted pods look like load to the autoscaler. Tune
-`behavior.scaleUp.stabilizationWindowSeconds` so a 20-second boot burst doesn't trigger a cascading
-scale-out.
+**The JVM remembers the boost.** OpenJDK sizes its garbage collector and thread pools from the CPU it sees at
+startup, and keeps them after the shrink. `-XX:ActiveProcessorCount=1` avoids that and cost about one second
+here (16.8 s vs 15.9 s). Your service may lose more, so measure it.
+
+**HPA false scale-out.** The autoscaler already discounts pods that are not Ready. The risk is a pod that
+reports Ready while still warming up, so make the readiness probe wait. Add
+`behavior.scaleUp.stabilizationWindowSeconds` only if you still see false scale-outs.
 
 **Memory can't safely shrink.** Lower a container's memory limit below its usage and you get an OOM
 kill. Boost CPU only.
@@ -104,10 +106,9 @@ provisioning that is wasteful after the shrink. Prefer static node pools or deli
 ```sh
 git clone https://github.com/mohiadeen-ameer/zero-waste-cold-starts-k8s
 cd zero-waste-cold-starts-k8s
-make cluster && make images && make load && make deploy && make demo
-python3 tools/benchmark.py springboot-boosted 3
-python3 tools/benchmark.py springboot-control 3
+make cluster && make images && make load && make deploy
+python3 tools/full_benchmark.py results/my-runs.jsonl
+python3 tools/summarize_benchmark.py results/my-runs.jsonl
 ```
 
-The full paper, slide deck, and benchmark evidence are in the repo. If you are still sizing Java or
-AI pods for their startup spike, you can stop now.
+The full paper and benchmark data are in the repo.

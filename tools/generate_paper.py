@@ -10,7 +10,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-ACCENT = RGBColor(0xCC, 0x00, 0x00)   # Red Hat red
+ACCENT = RGBColor(0xCC, 0x00, 0x00)   # accent red
 DARK = RGBColor(0x1A, 0x1A, 0x1A)
 GRAY = RGBColor(0x55, 0x55, 0x55)
 
@@ -113,7 +113,7 @@ r.font.color.rgb = DARK
 
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = p.add_run("Technical Paper — Red Hat Summit 2027 CFP\n"
+r = p.add_run("Technical Paper — earlier draft\n"
               "With a proof of concept, containerized and run on a local Kubernetes cluster")
 r.italic = True
 r.font.size = Pt(11)
@@ -172,7 +172,7 @@ B("Proof: on a local kind cluster (Kubernetes v1.34, InPlacePodVerticalScaling e
 H("2. The Cold-Start Dilemma", 1)
 H("2.1 Bimodal CPU demand", 2)
 P("Containerized enterprise workloads rarely consume CPU uniformly. Their demand is sharply bimodal:")
-B("Java / Spring Boot (Red Hat build of OpenJDK): classpath scanning, bean wiring, JIT compilation "
+B("Java / Spring Boot: classpath scanning, bean wiring, JIT compilation "
   "and connection-pool warming consume 3x–8x steady-state CPU for 15–60 s.")
 B("AI/ML inference microservices: importing heavy C-extensions (PyTorch, Transformers) and building "
   "model graphs spike CPU before the process blocks on GPU/I/O.")
@@ -327,8 +327,8 @@ P("The limit does most of the work; the inflated request does the rest. A Bursta
   "inflated request (so the scheduler, HPA, and Cluster Autoscaler correctly account for the burst) "
   "plus the automatic revert to the steady-state limit once Ready.")
 P("The same boost on a real Python AI service (FastAPI + spaCy, loading en_core_web_sm and warming "
-  "20,000 documents) gives the same pattern — 18.3 s vs 30.7 s on kind, 20.0 s vs 36.3 s on OpenShift "
-  "(~1.7–1.8x). A possible "
+  "20,000 documents) gives the same pattern — 18.3 s vs 30.7 s on kind "
+  "(~1.7x). A possible "
   "explanation is Python's GIL (nlp.pipe runs a single process by default): the boost mostly removes "
   "CFS throttling rather than parallelizing the work — a smaller but real speedup than the JVM's ~3x. "
   "This run does not isolate the GIL as the cause.")

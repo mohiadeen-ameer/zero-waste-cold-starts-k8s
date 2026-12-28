@@ -64,7 +64,7 @@ sequenceDiagram
 - **Protocol:** HTTPS, `POST /mutate`, `admissionReviewVersions: [v1]`.
 - **Scope:** `operations: [CREATE]`, `resources: [pods]`, gated by an opt-in `namespaceSelector`
   (`matchLabels: startup-cpu-boost: enabled`). Only namespaces the platform team explicitly labels are
-  intercepted, so `openshift-*`, `kube-*`, and the controller's own namespace stay out of scope.
+  intercepted, so `kube-*` and the controller's own namespace stay out of scope.
 - **Failure policy:** `Ignore` (the controller is single-replica with no leader election, so `Fail`
   would risk blocking pod creation cluster-wide if the controller is down). Leader election is future
   work.

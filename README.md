@@ -2,9 +2,8 @@
 
 **Taming Java & AI startup CPU spikes with In-Place Pod Vertical Scaling.**
 
-Enterprise Java (Spring Boot / Red Hat build of OpenJDK), .NET, Node.js, and Python AI
-workloads need a large CPU burst for 15 to 60 seconds at startup, then sit nearly idle. Sizing
-pods for the peak leaves ~75% of reserved vCPU idle; sizing for steady state causes CFS
+Java (Spring Boot) and Python AI services often need far more CPU while they start than while they
+serve traffic. Sizing pods for the peak leaves ~75% of reserved vCPU idle; sizing for steady state causes CFS
 throttling and slow scale-outs. This project decouples boot-time CPU from runtime CPU: a
 mutating admission webhook inflates pod CPU before scheduling, and a controller shrinks it
 back in place once readiness passes. No pod is restarted or evicted.
@@ -13,9 +12,9 @@ Builds on the pattern popularized by Google's
 [kube-startup-cpu-boost](https://github.com/google/kube-startup-cpu-boost); this is an independent
 implementation with added measurements and Kubernetes guidance.
 
-> 🎯 **Measured result (real Spring Boot workload):** the same app starts **~3× faster**
-> (20.3 s vs 62.3 s, mean of 3 runs) and is reverted to its 500m baseline with **0 restarts**.
-> See [RESULTS.md](RESULTS.md).
+> 🎯 **Measured in 75 runs:** a higher CPU limit alone starts Java **3.4×** and Python **2.1×** faster on an
+> idle node. On a **busy node**, the webhook's larger request starts them **1.9×** and **1.7×** faster
+> than the limit alone. **0 restarts.** See [RESULTS.md](RESULTS.md).
 
 ---
 
@@ -53,7 +52,7 @@ Components:
 | **StartupCPUBoost** (CRD) | Declarative policy: pod selector, target CPU, release trigger |
 | **Mutating admission webhook** | Inflates CPU at pod CREATE (before scheduling) |
 | **Resize controller** | Watches pods and shrinks CPU back via `pods/resize` on Ready |
-| **Demo app** | Real Spring Boot (JVM) workload used for the benchmark |
+| **Demo apps** | Spring Boot (Java) and spaCy (Python AI) services used for the benchmark |
 
 ## Repository layout
 
@@ -61,9 +60,10 @@ Components:
 controller/       Node.js webhook + resize controller (zero third-party deps)
 springboot-demo/  Real Spring Boot (JVM) benchmark workload
 deploy/           CRD, RBAC, controller, webhook, boost policy, demo manifests
-tools/        Paper/deck generators + live demo observer
+tools/            Benchmark, summary and deck scripts + live demo observer
+results/          Raw benchmark data (75 runs)
 deliverables/ Conf42 DevOps 2027 paper (.pdf, .docx) and 16-slide diagram deck (.pptx)
-CFP.md        Complete copy-paste CFP submission
+CFP.md        Conf42 DevOps 2027 session details
 BLOG.md       Blog post
 RESULTS.md    Full benchmark results and raw evidence
 ```
@@ -96,34 +96,31 @@ See the [paper](deliverables/zero-waste-cold-starts-paper.pdf) and
 
 ## Measured results
 
-A real Spring Boot 3.3.5 (Java 21) + JPA + H2 service seeding 2,000,000 records at startup. Same
-image and 500m baseline; only the resources and labels differ. Validated on kind
-(see [RESULTS.md](RESULTS.md)).
+Mean seconds from pod creation to Ready, on kind (Kubernetes 1.34). Full data in [RESULTS.md](RESULTS.md).
 
-| Workload | CPU during startup | Time to Ready (mean of 3) | CPU after Ready | Restarts |
+| CPU setting | Java, idle node | Python AI, idle node | Java, busy node | Python AI, busy node |
 | --- | --- | --- | --- | --- |
-| Boosted (500m → 2000m → 500m) | 2000m (2 vCPU) | **20.3 s** (σ 2.3) | 500m (`cpu.max 50000/100000`) | **0** |
-| Burstable (req 500m / lim 2000m, no webhook) | 2000m (2 vCPU) | **30.0 s** (σ 5.6) | 2000m (stays) | 0 |
-| Control (500m) | 500m (0.5 vCPU) | **62.3 s** (σ 2.1) | 500m | 0 |
+| Control (500m) | 53.8 | 28.4 | not run | not run |
+| Limit only (500m request, 2000m limit) | 16.0 | 13.8 | 135.8 | 78.4 |
+| Webhook + resize (2000m, then 500m) | 15.9 | 13.4 | **71.8** | **45.4** |
 
-**~3× faster cold start vs the 500m control.** The speedup comes from the higher CPU *limit*: the
-Burstable pod (no webhook) starts in 30.0 s, nearly matching the boosted pod. The webhook adds the
-inflated *request* (correct scheduler/HPA/autoscaler accounting) plus the automatic revert to 500m on
-Ready. No restarts, no evictions.
+The limit provides the speed, and the request protects it when CPU is scarce. If your nodes always have
+spare CPU, raise the limit and skip the webhook. Use in-place resize when pods start on busy nodes, or must
+be capped once they are running.
 
-**Python AI (spaCy NLP, FastAPI):** ~1.7× on kind (18.3 s vs 30.7 s) and ~1.8× on OpenShift Local
-(20.0 s vs 36.3 s) — same spike, smaller gain, possibly because Python's GIL caps parallelism.
+Python's startup uses about one core, so a 1000m limit is enough for it. Java uses about 1.7.
 
 ## Production guardrails
 
 - **RBAC** — run the controller in a dedicated namespace under non-root container; grant a
   ClusterRole scoped to `pods`, `pods/resize`, and `startupcpuboosts` only.
-- **JVM thread-pool bloat** — OpenJDK sizes GC/JIT/ForkJoin pools from the boot-time quota, so a
-  shrink can leave oversized pools. `-XX:ActiveProcessorCount=<steady-state-cores>` fixes that, but
-  measure it first: in our Spring Boot test it slowed boot (34.3 s vs 20.3 s), so weigh the cost (see
-  [RESULTS.md](RESULTS.md)).
-- **HPA** — tune `behavior.scaleUp.stabilizationWindowSeconds` so boot bursts don't trigger
-  cascading scale-outs.
+- **QoS class** — a boost must not change the pod's QoS class. If it does, Kubernetes rejects the shrink and
+  the pod stays boosted (tested; see [RESULTS.md](RESULTS.md)).
+- **JVM sizing** — the JVM sizes its GC and thread pools from the boosted CPU and keeps them after the
+  shrink. `-XX:ActiveProcessorCount=<steady-state-cores>` avoids that and cost about one second here
+  (16.8 s vs 15.9 s). Measure it on your service.
+- **HPA** — CPU scaling already discounts pods that are not Ready. Make readiness wait for warm-up, and add
+  `behavior.scaleUp.stabilizationWindowSeconds` only if you still see false scale-outs.
 - **Memory** — boost CPU only; memory limits cannot safely shrink in place (OOM risk).
 - **Cluster Autoscaler** — prefer static node pools or deliberate headroom; boosted requests can
   otherwise trigger node churn.
