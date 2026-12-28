@@ -135,8 +135,8 @@ This benchmark measures only time-to-ready, the in-place CPU shrink, and restart
 ## Reproduction
 
 ```sh
-git clone https://github.com/mohiadeen-ameer/zero-waste-cold-starts
-cd zero-waste-cold-starts
+git clone https://github.com/mohiadeen-ameer/zero-waste-cold-starts-k8s
+cd zero-waste-cold-starts-k8s
 make cluster && make images && make load && make deploy && make demo
 python3 tools/benchmark.py springboot-boosted 3
 python3 tools/benchmark.py springboot-control 3

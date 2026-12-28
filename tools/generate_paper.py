@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the Zero-Waste Cold Starts technical paper (.docx)."""
+"""Generate the earlier draft (v1) of the technical paper (.docx).
+
+The current paper is deliverables/zero-waste-cold-starts-paper.docx/.pdf and is edited directly.
+"""
 from docx import Document
 from docx.shared import Pt, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -475,5 +478,5 @@ python3 tools/benchmark.py springboot-boosted-apc1 3
 kubectl -n startup-cpu-boost-system logs -f deploy/startup-cpu-boost
 kubectl -n demo logs deploy/springboot-boosted""")
 
-doc.save("deliverables/zero-waste-cold-starts-paper.docx")
-print("saved deliverables/zero-waste-cold-starts-paper.docx")
+doc.save("deliverables/zero-waste-cold-starts-paper-v1.docx")
+print("saved deliverables/zero-waste-cold-starts-paper-v1.docx")

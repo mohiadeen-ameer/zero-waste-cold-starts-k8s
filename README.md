@@ -62,7 +62,7 @@ controller/       Node.js webhook + resize controller (zero third-party deps)
 springboot-demo/  Real Spring Boot (JVM) benchmark workload
 deploy/           CRD, RBAC, controller, webhook, boost policy, demo manifests
 tools/        Paper/deck generators + live demo observer
-deliverables/ Red Hat Summit paper (.docx) and 16-slide diagram deck (.pptx)
+deliverables/ Conf42 DevOps 2027 paper (.pdf, .docx) and 16-slide diagram deck (.pptx)
 CFP.md        Complete copy-paste CFP submission
 BLOG.md       Blog post
 RESULTS.md    Full benchmark results and raw evidence
@@ -79,7 +79,7 @@ make demo      # boost policy + boosted & control workloads
 make observe   # watch BOOST → RELEASE lifecycle in the controller logs
 ```
 
-See the [paper](deliverables/zero-waste-cold-starts-paper.docx) and
+See the [paper](deliverables/zero-waste-cold-starts-paper.pdf) and
 [deck](deliverables/zero-waste-cold-starts-deck.pptx) for the full technical write-up.
 
 ## How it works

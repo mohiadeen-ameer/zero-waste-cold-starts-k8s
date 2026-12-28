@@ -12,7 +12,7 @@
 - **Target:** Red Hat Summit 2027 CFP — Breakout Session (40 min), Intermediate/Advanced
 - **Speaker:** Mohiadeen Ameerkhan — Dell Technologies — Principal Software Engineer — Round Rock, Texas
 - **Links:** https://www.linkedin.com/in/mohiadeen-ameer/ · https://github.com/mohiadeen-ameer · https://scholar.google.com/citations?user=u-GiG08AAAAJ
-- **Repo:** https://github.com/mohiadeen-ameer/zero-waste-cold-starts (public)
+- **Repo:** https://github.com/mohiadeen-ameer/zero-waste-cold-starts-k8s (public)
 - **Core idea:** a mutating admission webhook inflates a pod's CPU *requests & limits* before
   scheduling; a controller shrinks them back in place via the `pods/resize` subresource the moment
   the pod becomes Ready — **zero restarts, zero evictions**.
@@ -23,7 +23,7 @@
 
 | File | What it is |
 | --- | --- |
-| `deliverables/zero-waste-cold-starts-paper.docx` | Technical paper (11 sections + appendix) |
+| `deliverables/zero-waste-cold-starts-paper.pdf`, `.docx` | Conf42 DevOps 2027 paper (8 sections) |
 | `deliverables/zero-waste-cold-starts-deck.pptx` | 16-slide diagram deck (10×5.625", Google-Slides style) |
 | `CFP.md` | Complete copy-paste CFP submission |
 | `BLOG.md` | Blog post |
@@ -87,7 +87,7 @@ workload only.
 2. **More context needed** → repeated runs (N=3), mean/median/min/max/σ reported; control variance
    (σ 2.1, first-run warm-up) disclosed.
 3. **`-XX:ActiveProcessorCount` guidance** → reworked to a *measured trade-off*: for this workload
-   it had no startup penalty (34.3 s vs 20.3 s); caveat for JIT-heavy apps added; no longer a blanket
+   it slowed startup (34.3 s vs 20.3 s); caveat for JIT-heavy apps added; no longer a blanket
    recommendation.
 4. **Session duration** → corrected to a **40-minute** breakout (was 50).
 5. **Differentiator** → repositioned as *operationalizing + measuring* the pattern on Kubernetes, not
@@ -122,7 +122,7 @@ workload only.
 ## 8. Regeneration commands
 
 ```sh
-# paper
+# earlier paper draft (writes zero-waste-cold-starts-paper-v1.docx, not the current paper)
 python3 tools/generate_paper.py
 # deck
 python3 tools/generate_deck_detailed.py
