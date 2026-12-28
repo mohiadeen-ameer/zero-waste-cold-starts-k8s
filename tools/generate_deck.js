@@ -63,6 +63,7 @@ function hbars(s, rows, x, y, w, h, fmt, alt) {
     x, y, w, h, ...chart, barDir: "bar", barGrouping: "clustered", barOverlapPct: 100, barGapWidthPct: 45, chartColors: colors, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: fmt, valAxisHidden: true, showLegend: false, altText: alt });
 }
 
+const code = (s, t, x, y, w, h, size = 15) => { panel(s, x, y, w, h); s.addText(t.map(([v, c]) => ({ text: v, options: { color: c || WHITE, breakLine: true } })), { x: x + 0.3, y: y + 0.2, w: w - 0.5, h: h - 0.4, isTextBox: true, margin: 0, fontFace: "Courier New", fontSize: size, valign: "top", paraSpaceAfter: 2 }); };
 const up = (v, l) => D.startup[v][l].mean;
 const cores = (v, l) => D.startup[v][l].cores;
 const used = (app) => ["limit", "webhook", "request"].reduce((a, v) => a + cores(`${app}-${v}`, "idle"), 0) / 3; // the three setups with a 2000m limit
@@ -147,6 +148,20 @@ sec("The popular idea");
   });
   panel(s, 0.8, 5.4, 11.7, 1.1, { fill: DEEP }); text(s, "No restart. Same container. Stable since Kubernetes 1.35.", 1.1, 5.4, 11, 1.1, { fontSize: 24, bold: true, color: GREEN, valign: "middle" });
   source(s, "The pattern comes from Google's kube-startup-cpu-boost. This is an independent implementation.");
+}
+{
+  const s = slide("How it works: three steps, no restart", `Let me show you exactly how this works, step by step.
+    Step one. You create a pod that asks for half a core. Before Kubernetes places it, the webhook changes the request to two cores, and writes the original numbers on the pod as a note.
+    Step two. The scheduler now looks for a server with two free cores. The pod starts there with that space reserved.
+    Step three. The pod reports Ready. The controller reads the note and asks Kubernetes to put the original request back. Kubernetes changes one number inside Linux, while your service keeps running.
+    That is the whole trick. The process is never stopped, so connections and memory stay as they are.`);
+  [["1", "Create", "Webhook raises the request and saves your original numbers on the pod", "request", "500m → 2000m", AMBER], ["2", "Start", "Scheduler finds a server with 2 free cores, and the pod starts there", "reserved", "2000m", GREEN], ["3", "Ready", "Controller restores your numbers through the pods/resize API", "request", "2000m → 500m", GREEN]].forEach(([n, h, b, k, v, c], i) => {
+    const x = 0.8 + i * 4.0; panel(s, x, 1.75, 3.7, 3.75);
+    s.addText(n, { shape: pres.ShapeType.ellipse, x: x + 0.3, y: 2.0, w: 0.6, h: 0.6, fill: { color: c }, color: BG, bold: true, fontSize: 22, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "Step" });
+    text(s, h, x + 1.1, 2.0, 2.4, 0.6, { fontSize: 26, bold: true, valign: "middle" }); text(s, b, x + 0.3, 2.85, 3.15, 1.35, { fontSize: 18, color: MUTED });
+    text(s, k, x + 0.3, 4.3, 3.1, 0.35, { fontSize: 15, color: MUTED }); text(s, v, x + 0.3, 4.65, 3.2, 0.55, { fontSize: 23, bold: true, color: c, valign: "middle" });
+  });
+  panel(s, 0.8, 5.8, 11.7, 0.95, { fill: DEEP }); text(s, [{ text: "Inside Linux:  ", options: { color: MUTED } }, { text: "the request sets cpu.weight (your share), the limit sets cpu.max (your ceiling)" }], 1.1, 5.8, 11.2, 0.95, { fontSize: 19, valign: "middle" });
 }
 {
   slide("Many people show how to do it. When is it worth it?", `Many talks and articles show you how to do this. I found very few that tell you when it is worth it.
@@ -293,29 +308,58 @@ sec("What to do");
   panel(s, 0.8, 5.2, 11.7, 1.35, { fill: DEEP, line: GREEN }); text(s, [{ text: "Boost, and keep the limit", options: { bold: true, fontSize: 28, color: GREEN, breakLine: true } }, { text: "Fast starts on full servers, and room for a traffic jump", options: { fontSize: 18 } }], 1.1, 5.2, 11, 1.35, { valign: "middle" });
 }
 {
-  const s = slide("It comes down to a few lines of YAML", `This is what it looks like in practice.
-    On the left is your normal deployment. A small request, and a limit that matches what your startup can use.
-    On the right is the boost policy. It says: for pods with this label, reserve two cores until the pod is ready.
-    After that, the controller puts back exactly what you wrote on the left. That is why the limit stays high. You decide it in your own manifest.
-    If you use Google Kubernetes Engine, a startup boost is built in, so you may not need a controller of your own.`);
-  const code = (t, x, y, w, h) => { panel(s, x, y, w, h); s.addText(t.map(([v, c]) => ({ text: v, options: { color: c || WHITE, breakLine: true } })), { x: x + 0.3, y: y + 0.2, w: w - 0.5, h: h - 0.4, isTextBox: true, margin: 0, fontFace: "Courier New", fontSize: 15, valign: "top", paraSpaceAfter: 2 }); };
-  text(s, "Your deployment", 0.8, 1.65, 5.5, 0.45, { fontSize: 20, bold: true }); text(s, "The boost policy", 6.8, 1.65, 5.7, 0.45, { fontSize: 20, bold: true });
-  code([["metadata:", MUTED], ["  labels:", MUTED], ["    boost: java-startup"], ["", MUTED], ["resources:", MUTED], ["  requests:", MUTED], ["    cpu: 500m   # given back", GREEN], ["  limits:", MUTED], ['    cpu: "2"    # kept', AMBER]], 0.8, 2.2, 5.7, 4.5);
-  code([["kind: StartupCPUBoost"], ["spec:", MUTED], ["  selector:", MUTED], ["    matchLabels:", MUTED], ["      boost: java-startup"], ["  resourcePolicy:", MUTED], ["    containerPolicies:", MUTED], ["      - containerName: app"], ["        cpu:", MUTED], ['          request: "2000m"', GREEN], ['          limit: "2000m"', GREEN], ["  durationPolicy:", MUTED], ["    podCondition:", MUTED], ["      type: Ready", AMBER], ['      status: "True"', AMBER]], 6.8, 2.2, 5.7, 4.5);
+  const s = slide("Before and after: you change two lines", `This is what changes for you in practice.
+    On the left is the deployment before. Half a core requested, half a core as the limit. On a full server, this Java service took ${r0(up("java-control", "full"))} seconds to start.
+    On the right is the same deployment after. I added one label, so the boost policy can find it. And I raised the limit to two cores, because my measurement said this startup can use almost two.
+    The request did not change. That is important. You still reserve, and pay for, half a core.
+    The code did not change. The image did not change. And it starts in ${r0(up("java-request", "full"))} seconds.`);
+  const col = (x, h, c, rows, n, b) => { text(s, h, x, 1.6, 5.7, 0.45, { fontSize: 22, bold: true, color: c }); code(s, rows, x, 2.15, 5.7, 3.35, 17); text(s, n, x, 5.65, 2.3, 1.0, { fontSize: 48, bold: true, color: c, valign: "middle" }); text(s, b, x + 2.35, 5.65, 3.3, 1.0, { fontSize: 18, color: MUTED, valign: "middle" }); };
+  const top = [["metadata:", MUTED], ["  labels:", MUTED], ["    app: orders", MUTED]];
+  col(0.8, "Before", CORAL, [...top, ["resources:", MUTED], ["  requests:", MUTED], ["    cpu: 500m"], ["  limits:", MUTED], ["    cpu: 500m", CORAL]], `${r0(up("java-control", "full"))} s`, "Java start on a full server");
+  col(6.8, "After", GREEN, [...top, ["    boost: java-startup   # new", GREEN], ["resources:", MUTED], ["  requests:", MUTED], ["    cpu: 500m             # same"], ["  limits:", MUTED], ['    cpu: "2"              # raised', AMBER]], `${r0(up("java-request", "full"))} s`, "same code, same image, same reservation");
+  source(s, `Amazon EKS, mean of 12 runs. Raising the limit without the boost gives ${r0(up("java-limit", "full"))} s on a full server, and ${r0(up("java-limit", "idle"))} s when there is free CPU.`);
 }
 {
-  const s = slide("It works with your autoscalers, not against them", `You may be wondering: is this better than Karpenter, or better than the autoscaler? It is not a competition. They work on different levels.
-    Resize changes one pod. The Horizontal Pod Autoscaler changes how many pods you have. Karpenter changes how many servers you have.
-    Back in the restaurant: resize decides how big a table each guest gets. The autoscaler lets in more guests. Karpenter builds another room.
-    One warning. A boosted pod asks for more space for a short time. If there is no space, Karpenter may add a server that you do not need a minute later. I did not measure that part, so please watch for it.`);
-  [["In-place resize", "The size of one pod", "Seconds", GREEN, 0], ["Pod autoscaler (HPA)", "How many pods you have", "Pods", AMBER, 1], ["Karpenter", "How many servers you have", "Servers", BUSY, 2]].forEach(([h, b, , c, i]) => {
-    const x = 0.8 + i * 4.0; panel(s, x, 1.8, 3.7, 4.0);
-    if (i === 0) { rect(s, x + 0.5, 2.25, 0.9, 1.5, null, { line: c, dash: "dash", name: "Before" }); rect(s, x + 2.1, 3.35, 0.9, 0.4, c, { name: "After" }); line(s, x + 1.5, 3.2, x + 2.0, 3.4); }
-    if (i === 1) for (let k = 0; k < 4; k++) rect(s, x + 0.45 + k * 0.72, 3.1, 0.6, 0.65, k < 2 ? c : null, k < 2 ? { name: "Pod" } : { line: c, dash: "dash", name: "New pod" });
-    if (i === 2) for (let k = 0; k < 2; k++) rect(s, x + 0.45 + k * 1.45, 2.4, 1.3, 1.35, k < 1 ? c : null, k < 1 ? { name: "Server" } : { line: c, dash: "dash", name: "New server" });
-    text(s, h, x + 0.3, 4.15, 3.2, 0.5, { fontSize: 21, bold: true, color: c }); text(s, b, x + 0.3, 4.75, 3.2, 0.8, { fontSize: 19 });
-  });
-  text(s, "Watch out: a boosted pod can make Karpenter add a server that you don't need a minute later.", 0.8, 6.05, 11.7, 0.5, { fontSize: 18, color: MUTED });
+  const s = slide("The policy, and what it adds to your cluster", `The label needs a policy behind it. This is the whole policy. For pods with this label, give the container two cores, until the pod is Ready.
+    You write it once, and every deployment with that label gets the boost.
+    On the right is what you add to your cluster. A webhook and a controller, running as two copies, so one can fail.
+    It does not run as root. It may read pods, change pods, and resize them. It works only in namespaces that you switch on.
+    And if it is down, your pods are still created. They just start without the boost.
+    If you use Google Kubernetes Engine, a startup boost is built in, so you may not need your own.`);
+  text(s, "The boost policy", 0.8, 1.6, 5.7, 0.45, { fontSize: 20, bold: true });
+  code(s, [["kind: StartupCPUBoost"], ["spec:", MUTED], ["  selector:", MUTED], ["    matchLabels:", MUTED], ["      boost: java-startup", GREEN], ["  resourcePolicy:", MUTED], ["    containerPolicies:", MUTED], ["      - containerName: app"], ["        cpu:", MUTED], ['          request: "2000m"', AMBER], ['          limit: "2000m"', AMBER], ["  durationPolicy:", MUTED], ["    podCondition:", MUTED], ["      type: Ready", GREEN], ['      status: "True"', GREEN]], 0.8, 2.15, 5.7, 4.55);
+  text(s, "What runs in your cluster", 6.8, 1.6, 5.7, 0.45, { fontSize: 20, bold: true });
+  [["Two copies", "One can fail without stuck pods"], ["Few permissions", "Not root. Reads, changes and resizes pods"], ["Only where you allow it", "You switch it on per namespace"], ["Safe if it is down", "Pods still start, without the boost"]].forEach(([h, b], i) => { const y = 2.15 + i * 1.16; panel(s, 6.8, y, 5.7, 1.07); text(s, [{ text: h, options: { bold: true, fontSize: 20, breakLine: true } }, { text: b, options: { fontSize: 17, color: MUTED } }], 7.1, y, 5.2, 1.07, { valign: "middle" }); });
+}
+{
+  const s = slide("Why not just use Karpenter?", `You may be wondering: why not just use Karpenter? Good question. It solves a different problem.
+    Karpenter changes your servers. If pods are waiting because there is no space, it adds a server. If servers are half empty, it moves pods together and removes one.
+    But look at my slow Java service. It already had a server, with free cores. It was slow because its own limit said half a core. A new server does not change that limit. The pod would be just as slow there.
+    That is the part this setup fixes. It changes the pod, not the server.
+    And it is true in the other direction. If your cluster has no space at all, my setup cannot help. Then you need Karpenter.
+    So use both. When pods give back their reservation, Karpenter has less to pay for. I did not test the two together, so please check that in your own cluster.`);
+  const cell = (t, o = {}) => ({ text: t, options: { fontSize: 19, color: WHITE, fill: { color: PANEL }, ...o } }), head = (t, c) => cell(t, { bold: true, fontSize: 21, color: c, fill: { color: BG } });
+  const yes = (t) => cell(t, { bold: true, color: GREEN }), no = (t) => cell(t, { color: MUTED });
+  s.addTable([[head("Your problem", MUTED), head("In-place resize", GREEN), head("Karpenter", BUSY)],
+    [cell("What it changes", { color: MUTED }), cell("The CPU of one pod", { bold: true }), cell("The number of servers", { bold: true })],
+    [cell("Pod is slow because its limit is low"), yes("Fixes it"), no("Same limit, same slow start")],
+    [cell("No space left for new pods"), no("Can't help"), yes("Adds a server")],
+    [cell("Servers are half empty"), no("Can't help"), yes("Moves pods and removes servers")],
+    [cell("Running pods reserve too much"), yes("Gives it back, no restart"), no("Keeps paying for the reservation")]],
+    { x: 0.8, y: 1.6, w: 11.7, colW: [4.3, 3.5, 3.9], rowH: [0.6, 0.68, 0.68, 0.68, 0.68, 0.68], valign: "middle", border: { type: "solid", pt: 3, color: BG }, objectName: "Karpenter comparison" });
+  panel(s, 0.8, 5.95, 11.7, 0.8, { fill: DEEP }); text(s, "Different levels, so use both: resize the pod, let Karpenter manage the servers.", 1.1, 5.95, 11.2, 0.8, { fontSize: 20, bold: true, color: GREEN, valign: "middle" });
+  source(s, "Compared by design. We did not test the two together.");
+}
+{
+  const s = slide("Where it fits among the other options", `Here are the other tools people ask about.
+    The pod autoscaler adds more pods. It helps with traffic, but every new pod still has the same slow start.
+    The Vertical Pod Autoscaler learns the right size of a pod over days. That is very useful, but it was not made for one busy minute. A startup boost is being added to it now.
+    You can also make the startup itself smaller, for example with Quarkus or a native image. If you can do that, it is the best answer. But it means changing the application.
+    A startup boost is for the services you already have and cannot rewrite.`);
+  const cell = (t, o = {}) => ({ text: t, options: { fontSize: 19, color: WHITE, fill: { color: PANEL }, ...o } }), head = (t) => cell(t, { fontSize: 16, color: MUTED, fill: { color: BG } });
+  const row = (a, b, c, on) => [cell(a, { bold: true, color: on ? GREEN : WHITE, fill: { color: on ? DEEP : PANEL } }), cell(b, { fill: { color: on ? DEEP : PANEL } }), cell(c, { color: on ? WHITE : MUTED, fill: { color: on ? DEEP : PANEL } })];
+  s.addTable([[head("Option"), head("What it is good at"), head("What it leaves open")], row("Pod autoscaler (HPA)", "More pods when traffic grows", "Each new pod still starts slowly"), row("Vertical Pod Autoscaler", "The right size over days", "Startup boost is still an early feature"), row("Karpenter", "The right number of servers", "Does not change a pod's own limit"), row("Quarkus, native image", "Removes the startup work itself", "You have to change the application"), row("Startup boost, keep the limit", "Fast starts for services you already have", "Needs a webhook and a controller", true)],
+    { x: 0.8, y: 1.65, w: 11.7, colW: [3.9, 3.9, 3.9], rowH: [0.55, 0.85, 0.85, 0.85, 0.85, 0.85], valign: "middle", border: { type: "solid", pt: 3, color: BG }, objectName: "Options" });
 }
 {
   const s = slide("Know these limits before you try it", `Before you try this, let me be open about what can go wrong, and about what I did not test.
