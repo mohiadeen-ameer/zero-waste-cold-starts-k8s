@@ -63,7 +63,7 @@ springboot-demo/  Real Spring Boot (JVM) benchmark workload
 deploy/           CRD, RBAC, controller, webhook, boost policy, demo manifests, AWS test cluster
 tools/            Benchmark, summary and deck scripts + live demo observer
 results/          Raw benchmark data (AWS and laptop)
-deliverables/ Conf42 DevOps 2027 paper and 26-slide deck (.pdf)
+deliverables/ Conf42 DevOps 2027 paper and 26-slide deck (.pdf), spoken script (practice.md)
 CFP.md        Conf42 DevOps 2027 session details
 BLOG.md       Blog post
 RESULTS.md    Full benchmark results and raw evidence
