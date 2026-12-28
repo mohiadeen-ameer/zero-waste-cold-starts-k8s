@@ -1,0 +1,105 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Cold-start benchmark, cluster stack - a small EKS cluster. This is the part that costs money. Delete the stack to remove everything.
+Parameters:
+  KubernetesVersion: { Type: String, Default: "1.36" }
+  OnDemandNodes: { Type: Number, Default: 1 }
+  SpotNodes: { Type: Number, Default: 2 }
+  MyIp: { Type: String, Description: "Your public IP as a.b.c.d/32; only it can reach the cluster API from outside" }
+Conditions:
+  HasOnDemand: !Not [!Equals [!Ref OnDemandNodes, 0]]
+  HasSpot: !Not [!Equals [!Ref SpotNodes, 0]]
+Resources:
+  Vpc: { Type: "AWS::EC2::VPC", Properties: { CidrBlock: 10.42.0.0/16, EnableDnsSupport: true, EnableDnsHostnames: true } }
+  Igw: { Type: "AWS::EC2::InternetGateway" }
+  IgwAttach: { Type: "AWS::EC2::VPCGatewayAttachment", Properties: { VpcId: !Ref Vpc, InternetGatewayId: !Ref Igw } }
+  Routes: { Type: "AWS::EC2::RouteTable", Properties: { VpcId: !Ref Vpc } }
+  DefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: IgwAttach
+    Properties: { RouteTableId: !Ref Routes, DestinationCidrBlock: 0.0.0.0/0, GatewayId: !Ref Igw }
+  # Public subnets, so no NAT gateway is needed. The nodes accept no inbound traffic from the internet.
+  SubnetA:
+    Type: AWS::EC2::Subnet
+    Properties: { VpcId: !Ref Vpc, CidrBlock: 10.42.0.0/18, AvailabilityZone: us-east-1a, MapPublicIpOnLaunch: true }
+  SubnetB:
+    Type: AWS::EC2::Subnet
+    Properties: { VpcId: !Ref Vpc, CidrBlock: 10.42.64.0/18, AvailabilityZone: us-east-1b, MapPublicIpOnLaunch: true }
+  RouteA: { Type: "AWS::EC2::SubnetRouteTableAssociation", Properties: { SubnetId: !Ref SubnetA, RouteTableId: !Ref Routes } }
+  RouteB: { Type: "AWS::EC2::SubnetRouteTableAssociation", Properties: { SubnetId: !Ref SubnetB, RouteTableId: !Ref Routes } }
+  ClusterRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: eks.amazonaws.com }, Action: "sts:AssumeRole" }]
+      ManagedPolicyArns: ["arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"]
+  NodeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: ec2.amazonaws.com }, Action: "sts:AssumeRole" }]
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy
+        - arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy
+        - arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly
+  Cluster:
+    Type: AWS::EKS::Cluster
+    DependsOn: [DefaultRoute, RouteA, RouteB]
+    Properties:
+      Name: coldstart-bench
+      Version: !Ref KubernetesVersion
+      RoleArn: !GetAtt ClusterRole.Arn
+      UpgradePolicy: { SupportType: STANDARD }
+      AccessConfig: { AuthenticationMode: API, BootstrapClusterCreatorAdminPermissions: true }
+      ResourcesVpcConfig:
+        SubnetIds: [!Ref SubnetA, !Ref SubnetB]
+        EndpointPublicAccess: true
+        EndpointPrivateAccess: true
+        PublicAccessCidrs: [!Ref MyIp]
+  Cni: { Type: "AWS::EKS::Addon", Properties: { ClusterName: !Ref Cluster, AddonName: vpc-cni } }
+  Proxy: { Type: "AWS::EKS::Addon", Properties: { ClusterName: !Ref Cluster, AddonName: kube-proxy } }
+  # Controller, load generator and cluster services run here, away from the measurements.
+  SystemNodes:
+    Type: AWS::EKS::Nodegroup
+    DependsOn: [Cni, Proxy]
+    Properties:
+      ClusterName: !Ref Cluster
+      NodeRole: !GetAtt NodeRole.Arn
+      Subnets: [!Ref SubnetA]
+      AmiType: AL2023_ARM_64_STANDARD
+      InstanceTypes: [t4g.medium]
+      DiskSize: 20
+      ScalingConfig: { MinSize: 1, MaxSize: 1, DesiredSize: 1 }
+      Labels: { role: system }
+  OnDemandBench:
+    Type: AWS::EKS::Nodegroup
+    Condition: HasOnDemand
+    DependsOn: [Cni, Proxy]
+    Properties:
+      ClusterName: !Ref Cluster
+      NodeRole: !GetAtt NodeRole.Arn
+      Subnets: [!Ref SubnetA]
+      AmiType: AL2023_ARM_64_STANDARD
+      InstanceTypes: [c7g.xlarge]
+      DiskSize: 20
+      ScalingConfig: { MinSize: !Ref OnDemandNodes, MaxSize: !Ref OnDemandNodes, DesiredSize: !Ref OnDemandNodes }
+      Labels: { role: bench }
+      Taints: [{ Key: bench, Value: "true", Effect: NO_SCHEDULE }]
+  SpotBench:
+    Type: AWS::EKS::Nodegroup
+    Condition: HasSpot
+    DependsOn: [Cni, Proxy]
+    Properties:
+      ClusterName: !Ref Cluster
+      NodeRole: !GetAtt NodeRole.Arn
+      Subnets: [!Ref SubnetA, !Ref SubnetB]
+      AmiType: AL2023_ARM_64_STANDARD
+      CapacityType: SPOT
+      InstanceTypes: [c7g.xlarge]
+      DiskSize: 20
+      ScalingConfig: { MinSize: !Ref SpotNodes, MaxSize: !Ref SpotNodes, DesiredSize: !Ref SpotNodes }
+      Labels: { role: bench }
+      Taints: [{ Key: bench, Value: "true", Effect: NO_SCHEDULE }]
+  Dns: { Type: "AWS::EKS::Addon", DependsOn: SystemNodes, Properties: { ClusterName: !Ref Cluster, AddonName: coredns } }
+  Metrics: { Type: "AWS::EKS::Addon", DependsOn: SystemNodes, Properties: { ClusterName: !Ref Cluster, AddonName: metrics-server } }

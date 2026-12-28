@@ -65,9 +65,11 @@ sequenceDiagram
 - **Scope:** `operations: [CREATE]`, `resources: [pods]`, gated by an opt-in `namespaceSelector`
   (`matchLabels: startup-cpu-boost: enabled`). Only namespaces the platform team explicitly labels are
   intercepted, so `kube-*` and the controller's own namespace stay out of scope.
-- **Failure policy:** `Ignore` (the controller is single-replica with no leader election, so `Fail`
-  would risk blocking pod creation cluster-wide if the controller is down). Leader election is future
-  work.
+- **Failure policy:** `Ignore`, so an outage of the webhook never blocks pod creation; pods are then
+  created without the boost.
+- **Refused boosts:** the webhook leaves the pod unchanged, and returns a warning, if the boost would
+  change the pod's QoS class (Kubernetes would then reject the shrink) or if the container restarts on a
+  CPU resize. It never lowers a request or limit that is already above the boost target.
 - **Matching:** the pod's labels are checked against each `StartupCPUBoost` in its namespace.
 - **Mutation:** a JSONPatch raises `spec.containers[i].resources.requests.cpu` and `.limits.cpu`
   (fixed target or percentage), and stores the originals plus the release policy in annotations:
@@ -85,7 +87,8 @@ annotations:
 - Watches all pods (streaming watch + a 15 s resync safety net) and filters by the boost
   annotations.
 - When the release condition is met (`Ready=True` and/or fixed duration), issues the in-place
-  resize and marks the pod reverted:
+  resize. It marks the pod reverted only after the kubelet reports the original CPU on the running
+  container, and logs `WAITING` with the reason if that takes longer than 30 seconds:
 
 ```http
 PATCH /api/v1/namespaces/demo/pods/<name>/resize
@@ -97,6 +100,15 @@ Content-Type: application/strategic-merge-patch+json
 - The `/resize` subresource accepts only `spec.containers[*].resources` (plus init-container
   resources and `resizePolicy`). Progress is surfaced via `PodResizePending` and
   `PodResizeInProgress` conditions.
+
+## Availability
+
+Two replicas run by default, spread across nodes, with a PodDisruptionBudget. Both serve the webhook and
+both reconcile. Every step is idempotent and all state is stored on the pod, so there is no leader to elect
+and no failover delay. On shutdown a replica keeps serving for 8 seconds while the Service removes it.
+
+`node --test controller/` runs the unit tests, and `python3 tools/controller_e2e.py` checks the behavior on
+a live cluster, including the loss of one replica.
 
 ## Demo workload
 

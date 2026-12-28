@@ -1,0 +1,326 @@
+Picked up JAVA_TOOL_OPTIONS: -Xlog:gc
+[0.001s][info][gc] Using Serial
+[0.457s][info][gc] GC(0) Pause Young (Allocation Failure) 9M->1M(30M) 2.030ms
+[0.757s][info][gc] GC(1) Pause Young (Allocation Failure) 10M->2M(30M) 2.136ms
+[1.536s][info][gc] GC(2) Pause Young (Allocation Failure) 10M->3M(30M) 2.176ms
+[1.954s][info][gc] GC(3) Pause Young (Allocation Failure) 11M->3M(30M) 2.650ms
+[2.455s][info][gc] GC(4) Pause Young (Allocation Failure) 12M->4M(30M) 2.576ms
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+[2.949s][info][gc] GC(5) Pause Young (Allocation Failure) 12M->4M(30M) 3.503ms
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-28T21:02:59.709Z  INFO 1 --- [           main] com.example.demo.DemoApplication         : Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.13 with PID 1 (/app/app.jar started by ? in /app)
+2026-12-28T21:02:59.712Z  INFO 1 --- [           main] com.example.demo.DemoApplication         : No active profile set, falling back to 1 default profile: "default"
+[3.343s][info][gc] GC(6) Pause Young (Allocation Failure) 13M->5M(30M) 2.106ms
+[3.644s][info][gc] GC(7) Pause Young (Allocation Failure) 13M->5M(30M) 3.054ms
+[3.854s][info][gc] GC(8) Pause Young (Allocation Failure) 13M->5M(30M) 2.486ms
+[4.102s][info][gc] GC(9) Pause Young (Allocation Failure) 14M->6M(30M) 3.773ms
+[4.549s][info][gc] GC(10) Pause Young (Allocation Failure) 15M->7M(30M) 2.789ms
+[4.847s][info][gc] GC(11) Pause Young (Allocation Failure) 15M->7M(30M) 2.567ms
+[5.145s][info][gc] GC(12) Pause Young (Allocation Failure) 16M->8M(30M) 1.868ms
+[5.440s][info][gc] GC(13) Pause Young (Allocation Failure) 16M->8M(30M) 2.842ms
+[5.847s][info][gc] GC(14) Pause Young (Allocation Failure) 16M->8M(30M) 2.753ms
+[6.248s][info][gc] GC(15) Pause Young (Allocation Failure) 17M->9M(30M) 2.907ms
+[6.550s][info][gc] GC(16) Pause Young (Allocation Failure) 17M->9M(30M) 2.785ms
+2026-12-28T21:03:03.027Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T21:03:03.224Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 115 ms. Found 1 JPA repository interface.
+[6.946s][info][gc] GC(17) Pause Young (Allocation Failure) 18M->10M(30M) 2.880ms
+[7.351s][info][gc] GC(18) Pause Young (Allocation Failure) 18M->10M(30M) 3.675ms
+[7.740s][info][gc] GC(19) Pause Young (Allocation Failure) 19M->11M(30M) 4.749ms
+[7.856s][info][gc] GC(20) Pause Full (Metadata GC Threshold) 13M->11M(31M) 101.245ms
+[8.045s][info][gc] GC(21) Pause Young (Allocation Failure) 19M->11M(31M) 1.367ms
+[8.357s][info][gc] GC(22) Pause Young (Allocation Failure) 20M->11M(31M) 2.169ms
+[8.850s][info][gc] GC(23) Pause Young (Allocation Failure) 20M->12M(31M) 3.753ms
+[9.338s][info][gc] GC(24) Pause Young (Allocation Failure) 21M->13M(31M) 80.239ms
+2026-12-28T21:03:05.930Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T21:03:06.014Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T21:03:06.014Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+[9.752s][info][gc] GC(25) Pause Young (Allocation Failure) 22M->14M(31M) 4.783ms
+2026-12-28T21:03:06.410Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T21:03:06.411Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 6584 ms
+[10.155s][info][gc] GC(26) Pause Young (Allocation Failure) 23M->15M(31M) 4.969ms
+[10.548s][info][gc] GC(27) Pause Young (Allocation Failure) 24M->15M(31M) 3.587ms
+[10.841s][info][gc] GC(28) Pause Young (Allocation Failure) 24M->16M(31M) 2.412ms
+[11.056s][info][gc] GC(29) Pause Young (Allocation Failure) 24M->16M(31M) 2.689ms
+[11.434s][info][gc] GC(30) Pause Young (Allocation Failure) 24M->16M(31M) 3.131ms
+[11.742s][info][gc] GC(31) Pause Young (Allocation Failure) 25M->17M(31M) 3.750ms
+2026-12-28T21:03:08.307Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+[11.971s][info][gc] GC(32) Pause Full (Metadata GC Threshold) 23M->16M(39M) 116.397ms
+2026-12-28T21:03:08.531Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-28T21:03:08.712Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+[12.248s][info][gc] GC(33) Pause Young (Allocation Failure) 27M->16M(39M) 1.763ms
+[12.553s][info][gc] GC(34) Pause Young (Allocation Failure) 27M->16M(39M) 2.055ms
+[12.942s][info][gc] GC(35) Pause Young (Allocation Failure) 27M->17M(39M) 2.452ms
+[13.238s][info][gc] GC(36) Pause Young (Allocation Failure) 28M->17M(39M) 3.062ms
+2026-12-28T21:03:09.826Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T21:03:09.930Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+[13.541s][info][gc] GC(37) Pause Young (Allocation Failure) 28M->17M(39M) 3.352ms
+[13.843s][info][gc] GC(38) Pause Young (Allocation Failure) 28M->18M(39M) 3.413ms
+[14.059s][info][gc] GC(39) Pause Young (Allocation Failure) 29M->18M(39M) 2.631ms
+2026-12-28T21:03:10.712Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:demo user=SA
+2026-12-28T21:03:10.713Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[14.341s][info][gc] GC(40) Pause Young (GCLocker Initiated GC) 29M->18M(39M) 1.681ms
+[14.644s][info][gc] GC(41) Pause Young (Allocation Failure) 29M->19M(39M) 2.179ms
+[14.947s][info][gc] GC(42) Pause Young (Allocation Failure) 30M->19M(39M) 2.523ms
+[15.154s][info][gc] GC(43) Pause Young (Allocation Failure) 30M->19M(39M) 2.974ms
+[15.347s][info][gc] GC(44) Pause Young (Allocation Failure) 30M->19M(39M) 3.278ms
+[15.740s][info][gc] GC(45) Pause Young (Allocation Failure) 30M->20M(39M) 2.938ms
+[16.045s][info][gc] GC(46) Pause Young (Allocation Failure) 31M->20M(39M) 3.359ms
+[16.347s][info][gc] GC(47) Pause Young (Allocation Failure) 31M->20M(39M) 2.757ms
+[16.564s][info][gc] GC(48) Pause Young (Allocation Failure) 31M->20M(39M) 3.173ms
+[16.753s][info][gc] GC(49) Pause Full (Metadata GC Threshold) 25M->20M(50M) 98.899ms
+2026-12-28T21:03:13.245Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T21:03:13.332Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[17.140s][info][gc] GC(50) Pause Young (Allocation Failure) 34M->21M(50M) 4.092ms
+[17.553s][info][gc] GC(51) Pause Young (Allocation Failure) 35M->22M(50M) 4.572ms
+[18.142s][info][gc] GC(52) Pause Young (Allocation Failure) 36M->23M(50M) 4.684ms
+[18.656s][info][gc] GC(53) Pause Young (Allocation Failure) 37M->23M(50M) 6.478ms
+[19.257s][info][gc] GC(54) Pause Young (Allocation Failure) 38M->24M(50M) 7.216ms
+[19.846s][info][gc] GC(55) Pause Young (Allocation Failure) 39M->25M(50M) 5.724ms
+[20.340s][info][gc] GC(56) Pause Young (Allocation Failure) 39M->26M(50M) 5.414ms
+[20.840s][info][gc] GC(57) Pause Young (Allocation Failure) 40M->27M(50M) 5.387ms
+2026-12-28T21:03:17.417Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-28T21:03:17.730Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-28T21:03:17.820Z  INFO 1 --- [           main] com.example.demo.DemoApplication         : Started DemoApplication in 19.702 seconds (process running for 21.345)
+[21.443s][info][gc] GC(58) Pause Young (Allocation Failure) 41M->28M(50M) 8.035ms
+2026-12-28T21:03:18.113Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T21:03:18.113Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T21:03:18.114Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-28T21:03:18.312Z  INFO 1 --- [           main] com.example.demo.DataSeeder              : seed start: customers=2000000 availableProcessors=1
+[21.955s][info][gc] GC(59) Pause Young (Allocation Failure) 42M->29M(50M) 7.147ms
+[23.045s][info][gc] GC(60) Pause Young (Allocation Failure) 43M->29M(50M) 4.869ms
+[24.152s][info][gc] GC(61) Pause Young (Allocation Failure) 43M->30M(50M) 4.495ms
+[24.847s][info][gc] GC(62) Pause Young (Allocation Failure) 44M->31M(50M) 5.615ms
+[25.342s][info][gc] GC(63) Pause Young (Allocation Failure) 45M->31M(50M) 2.691ms
+[25.755s][info][gc] GC(64) Pause Young (Allocation Failure) 45M->31M(50M) 3.055ms
+[26.238s][info][gc] GC(65) Pause Young (Allocation Failure) 45M->32M(50M) 4.080ms
+[26.547s][info][gc] GC(66) Pause Young (Allocation Failure) 46M->32M(50M) 2.911ms
+[26.944s][info][gc] GC(67) Pause Young (Allocation Failure) 46M->33M(50M) 2.859ms
+[27.246s][info][gc] GC(68) Pause Young (Allocation Failure) 47M->33M(50M) 3.872ms
+[27.550s][info][gc] GC(69) Pause Young (Allocation Failure) 47M->33M(50M) 2.667ms
+[27.839s][info][gc] GC(70) Pause Young (Allocation Failure) 47M->34M(50M) 2.862ms
+[28.042s][info][gc] GC(71) Pause Young (Allocation Failure) 48M->35M(50M) 3.954ms
+[28.245s][info][gc] GC(72) Pause Young (Allocation Failure) 49M->35M(50M) 2.905ms
+[28.446s][info][gc] GC(73) Pause Young (Allocation Failure) 49M->35M(50M) 2.967ms
+[28.644s][info][gc] GC(74) Pause Young (Allocation Failure) 49M->36M(50M) 3.572ms
+[28.787s][info][gc] GC(75) Pause Full (Allocation Failure) 36M->32M(79M) 142.083ms
+[29.054s][info][gc] GC(76) Pause Young (Allocation Failure) 54M->33M(79M) 2.759ms
+[29.348s][info][gc] GC(77) Pause Young (Allocation Failure) 55M->34M(79M) 3.771ms
+[29.636s][info][gc] GC(78) Pause Young (Allocation Failure) 56M->35M(79M) 79.907ms
+[29.839s][info][gc] GC(79) Pause Young (Allocation Failure) 57M->35M(79M) 4.423ms
+[30.035s][info][gc] GC(80) Pause Young (Allocation Failure) 57M->36M(79M) 79.924ms
+[30.241s][info][gc] GC(81) Pause Young (Allocation Failure) 58M->37M(79M) 4.762ms
+[30.440s][info][gc] GC(82) Pause Young (Allocation Failure) 59M->38M(79M) 4.495ms
+[30.636s][info][gc] GC(83) Pause Young (Allocation Failure) 60M->38M(79M) 80.213ms
+[30.756s][info][gc] GC(84) Pause Young (Allocation Failure) 60M->39M(79M) 3.421ms
+[30.940s][info][gc] GC(85) Pause Young (Allocation Failure) 61M->40M(79M) 3.685ms
+[31.056s][info][gc] GC(86) Pause Young (Allocation Failure) 61M->40M(79M) 3.662ms
+[31.249s][info][gc] GC(87) Pause Young (Allocation Failure) 62M->41M(79M) 3.632ms
+[31.352s][info][gc] GC(88) Pause Young (Allocation Failure) 63M->42M(79M) 3.971ms
+[31.541s][info][gc] GC(89) Pause Young (Allocation Failure) 64M->42M(79M) 4.222ms
+[31.655s][info][gc] GC(90) Pause Young (Allocation Failure) 64M->43M(79M) 4.074ms
+[31.842s][info][gc] GC(91) Pause Young (Allocation Failure) 65M->44M(79M) 4.403ms
+[31.953s][info][gc] GC(92) Pause Young (Allocation Failure) 66M->45M(79M) 4.333ms
+[32.063s][info][gc] GC(93) Pause Young (Allocation Failure) 67M->45M(79M) 4.058ms
+[32.245s][info][gc] GC(94) Pause Young (Allocation Failure) 67M->46M(79M) 3.444ms
+[32.442s][info][gc] GC(95) Pause Young (Allocation Failure) 68M->46M(79M) 3.665ms
+[32.550s][info][gc] GC(96) Pause Young (Allocation Failure) 68M->47M(79M) 3.602ms
+[32.743s][info][gc] GC(97) Pause Young (Allocation Failure) 69M->48M(79M) 3.715ms
+[32.850s][info][gc] GC(98) Pause Young (Allocation Failure) 70M->49M(79M) 3.716ms
+[33.041s][info][gc] GC(99) Pause Young (Allocation Failure) 71M->49M(79M) 4.099ms
+[33.147s][info][gc] GC(100) Pause Young (Allocation Failure) 71M->50M(79M) 4.197ms
+[33.254s][info][gc] GC(101) Pause Young (Allocation Failure) 72M->51M(79M) 3.967ms
+[33.446s][info][gc] GC(102) Pause Young (Allocation Failure) 73M->52M(79M) 4.599ms
+[33.543s][info][gc] GC(103) Pause Young (Allocation Failure) 74M->52M(79M) 4.269ms
+[33.649s][info][gc] GC(104) Pause Young (Allocation Failure) 74M->53M(79M) 4.193ms
+[33.755s][info][gc] GC(105) Pause Young (Allocation Failure) 75M->53M(79M) 3.332ms
+[33.940s][info][gc] GC(106) Pause Young (Allocation Failure) 75M->54M(79M) 3.729ms
+[34.046s][info][gc] GC(107) Pause Young (Allocation Failure) 76M->55M(79M) 3.622ms
+[34.152s][info][gc] GC(108) Pause Young (Allocation Failure) 77M->56M(79M) 3.794ms
+[34.373s][info][gc] GC(109) Pause Full (Allocation Failure) 56M->56M(132M) 220.438ms
+[34.638s][info][gc] GC(110) Pause Young (Allocation Failure) 91M->57M(132M) 95.493ms
+[34.835s][info][gc] GC(111) Pause Young (Allocation Failure) 94M->58M(132M) 81.945ms
+[34.955s][info][gc] GC(112) Pause Young (Allocation Failure) 95M->60M(132M) 4.917ms
+[35.152s][info][gc] GC(113) Pause Young (Allocation Failure) 96M->60M(132M) 5.700ms
+[35.350s][info][gc] GC(114) Pause Young (Allocation Failure) 97M->62M(132M) 5.891ms
+[35.546s][info][gc] GC(115) Pause Young (Allocation Failure) 98M->63M(132M) 5.585ms
+[35.742s][info][gc] GC(116) Pause Young (Allocation Failure) 99M->64M(132M) 6.277ms
+[35.851s][info][gc] GC(117) Pause Young (Allocation Failure) 101M->65M(132M) 5.423ms
+[36.052s][info][gc] GC(118) Pause Young (Allocation Failure) 102M->67M(132M) 6.219ms
+[36.237s][info][gc] GC(119) Pause Young (Allocation Failure) 103M->67M(132M) 81.232ms
+[36.435s][info][gc] GC(120) Pause Young (Allocation Failure) 104M->69M(132M) 82.002ms
+[36.555s][info][gc] GC(121) Pause Young (Allocation Failure) 105M->70M(132M) 5.676ms
+[36.751s][info][gc] GC(122) Pause Young (Allocation Failure) 106M->71M(132M) 6.058ms
+[36.946s][info][gc] GC(123) Pause Young (Allocation Failure) 108M->72M(132M) 5.286ms
+[37.141s][info][gc] GC(124) Pause Young (Allocation Failure) 109M->73M(132M) 6.350ms
+[37.336s][info][gc] GC(125) Pause Young (Allocation Failure) 110M->74M(132M) 80.970ms
+[37.457s][info][gc] GC(126) Pause Young (Allocation Failure) 111M->76M(132M) 5.903ms
+[37.652s][info][gc] GC(127) Pause Young (Allocation Failure) 112M->77M(132M) 5.289ms
+[37.835s][info][gc] GC(128) Pause Young (Allocation Failure) 113M->78M(132M) 71.376ms
+[37.950s][info][gc] GC(129) Pause Young (Allocation Failure) 115M->79M(132M) 5.150ms
+[38.143s][info][gc] GC(130) Pause Young (Allocation Failure) 115M->80M(132M) 5.900ms
+[38.258s][info][gc] GC(131) Pause Young (Allocation Failure) 117M->81M(132M) 4.997ms
+[38.451s][info][gc] GC(132) Pause Young (Allocation Failure) 118M->83M(132M) 5.861ms
+[38.642s][info][gc] GC(133) Pause Young (Allocation Failure) 119M->84M(132M) 5.366ms
+[38.759s][info][gc] GC(134) Pause Young (Allocation Failure) 120M->85M(132M) 5.794ms
+[38.951s][info][gc] GC(135) Pause Young (Allocation Failure) 121M->86M(132M) 5.808ms
+[39.144s][info][gc] GC(136) Pause Young (Allocation Failure) 123M->87M(132M) 5.910ms
+[39.337s][info][gc] GC(137) Pause Young (Allocation Failure) 124M->89M(132M) 81.651ms
+[39.453s][info][gc] GC(138) Pause Young (Allocation Failure) 125M->90M(132M) 5.671ms
+[39.549s][info][gc] GC(139) Pause Young (Allocation Failure) 126M->91M(132M) 5.915ms
+[39.739s][info][gc] GC(140) Pause Young (Allocation Failure) 127M->92M(132M) 81.305ms
+[39.844s][info][gc] GC(141) Pause Young (Allocation Failure) 128M->93M(132M) 6.472ms
+[40.035s][info][gc] GC(142) Pause Young (Allocation Failure) 130M->94M(133M) 81.274ms
+[40.261s][info][gc] GC(143) Pause Full (Allocation Failure) 94M->94M(222M) 226.227ms
+[40.478s][info][gc] GC(144) Pause Young (Allocation Failure) 153M->97M(222M) 110.817ms
+[40.644s][info][gc] GC(145) Pause Young (Allocation Failure) 158M->98M(222M) 66.805ms
+[40.856s][info][gc] GC(146) Pause Young (Allocation Failure) 160M->100M(222M) 6.659ms
+[41.061s][info][gc] GC(147) Pause Young (Allocation Failure) 162M->102M(222M) 9.221ms
+[41.255s][info][gc] GC(148) Pause Young (Allocation Failure) 164M->104M(222M) 8.277ms
+[41.457s][info][gc] GC(149) Pause Young (Allocation Failure) 166M->106M(222M) 8.197ms
+[41.574s][info][gc] GC(150) Pause Young (Allocation Failure) 167M->108M(222M) 8.835ms
+[41.749s][info][gc] GC(151) Pause Young (Allocation Failure) 170M->110M(222M) 9.403ms
+[41.867s][info][gc] GC(152) Pause Young (Allocation Failure) 172M->112M(222M) 8.828ms
+[41.987s][info][gc] GC(153) Pause Young (Allocation Failure) 173M->114M(222M) 8.662ms
+[42.169s][info][gc] GC(154) Pause Young (Allocation Failure) 175M->116M(222M) 7.812ms
+[42.276s][info][gc] GC(155) Pause Young (Allocation Failure) 177M->117M(222M) 8.476ms
+[42.449s][info][gc] GC(156) Pause Young (Allocation Failure) 179M->120M(222M) 8.787ms
+[42.567s][info][gc] GC(157) Pause Young (Allocation Failure) 181M->122M(222M) 9.221ms
+[42.674s][info][gc] GC(158) Pause Young (Allocation Failure) 183M->124M(222M) 8.638ms
+[42.846s][info][gc] GC(159) Pause Young (Allocation Failure) 185M->125M(222M) 8.565ms
+[43.049s][info][gc] GC(160) Pause Young (Allocation Failure) 187M->127M(222M) 7.950ms
+[43.156s][info][gc] GC(161) Pause Young (Allocation Failure) 189M->129M(222M) 8.928ms
+[43.272s][info][gc] GC(162) Pause Young (Allocation Failure) 191M->131M(222M) 8.870ms
+[43.445s][info][gc] GC(163) Pause Young (Allocation Failure) 193M->133M(222M) 8.630ms
+[43.551s][info][gc] GC(164) Pause Young (Allocation Failure) 195M->135M(222M) 8.385ms
+[43.743s][info][gc] GC(165) Pause Young (Allocation Failure) 196M->137M(222M) 8.753ms
+[43.861s][info][gc] GC(166) Pause Young (Allocation Failure) 198M->139M(222M) 8.777ms
+[43.976s][info][gc] GC(167) Pause Young (Allocation Failure) 201M->141M(222M) 8.135ms
+[44.137s][info][gc] GC(168) Pause Young (Allocation Failure) 202M->143M(222M) 54.112ms
+[44.241s][info][gc] GC(169) Pause Young (Allocation Failure) 204M->145M(222M) 53.816ms
+[44.358s][info][gc] GC(170) Pause Young (Allocation Failure) 206M->147M(222M) 9.117ms
+[44.476s][info][gc] GC(171) Pause Young (Allocation Failure) 208M->149M(222M) 9.313ms
+[44.647s][info][gc] GC(172) Pause Young (Allocation Failure) 210M->150M(222M) 8.768ms
+[44.753s][info][gc] GC(173) Pause Young (Allocation Failure) 212M->152M(222M) 8.445ms
+[44.868s][info][gc] GC(174) Pause Young (Allocation Failure) 214M->154M(222M) 7.691ms
+[45.039s][info][gc] GC(175) Pause Young (Allocation Failure) 216M->156M(222M) 64.846ms
+[45.155s][info][gc] GC(176) Pause Young (Allocation Failure) 218M->158M(223M) 8.573ms
+[45.544s][info][gc] GC(177) Pause Full (Allocation Failure) 158M->158M(373M) 388.982ms
+[45.857s][info][gc] GC(178) Pause Young (Allocation Failure) 257M->162M(373M) 115.239ms
+[46.062s][info][gc] GC(179) Pause Young (Allocation Failure) 265M->165M(373M) 16.009ms
+[46.260s][info][gc] GC(180) Pause Young (Allocation Failure) 268M->168M(373M) 10.230ms
+[46.474s][info][gc] GC(181) Pause Young (Allocation Failure) 271M->171M(373M) 15.244ms
+[46.676s][info][gc] GC(182) Pause Young (Allocation Failure) 274M->174M(373M) 13.780ms
+[46.876s][info][gc] GC(183) Pause Young (Allocation Failure) 277M->177M(373M) 12.216ms
+[47.077s][info][gc] GC(184) Pause Young (Allocation Failure) 280M->181M(373M) 13.396ms
+[47.279s][info][gc] GC(185) Pause Young (Allocation Failure) 284M->184M(373M) 13.081ms
+[47.534s][info][gc] GC(186) Pause Young (Allocation Failure) 287M->187M(373M) 58.746ms
+[47.735s][info][gc] GC(187) Pause Young (Allocation Failure) 290M->190M(373M) 58.361ms
+[47.945s][info][gc] GC(188) Pause Young (Allocation Failure) 293M->193M(373M) 69.242ms
+[48.149s][info][gc] GC(189) Pause Young (Allocation Failure) 296M->197M(373M) 14.418ms
+[48.370s][info][gc] GC(190) Pause Young (Allocation Failure) 300M->200M(373M) 13.417ms
+[48.570s][info][gc] GC(191) Pause Young (Allocation Failure) 303M->203M(373M) 13.600ms
+[48.770s][info][gc] GC(192) Pause Young (Allocation Failure) 306M->206M(373M) 13.049ms
+[48.972s][info][gc] GC(193) Pause Young (Allocation Failure) 309M->210M(373M) 14.163ms
+[49.171s][info][gc] GC(194) Pause Young (Allocation Failure) 313M->212M(373M) 13.410ms
+[49.372s][info][gc] GC(195) Pause Young (Allocation Failure) 316M->216M(373M) 14.136ms
+[49.573s][info][gc] GC(196) Pause Young (Allocation Failure) 319M->219M(373M) 13.326ms
+[49.772s][info][gc] GC(197) Pause Young (Allocation Failure) 322M->222M(373M) 13.158ms
+[49.973s][info][gc] GC(198) Pause Young (Allocation Failure) 325M->225M(373M) 14.012ms
+[50.173s][info][gc] GC(199) Pause Young (Allocation Failure) 328M->228M(373M) 14.345ms
+[50.375s][info][gc] GC(200) Pause Young (Allocation Failure) 332M->231M(373M) 12.880ms
+[50.574s][info][gc] GC(201) Pause Young (Allocation Failure) 335M->235M(373M) 13.108ms
+[50.771s][info][gc] GC(202) Pause Young (Allocation Failure) 338M->238M(373M) 12.426ms
+[51.037s][info][gc] GC(203) Pause Young (Allocation Failure) 341M->241M(373M) 69.201ms
+[51.234s][info][gc] GC(204) Pause Young (Allocation Failure) 344M->244M(373M) 58.874ms
+[51.453s][info][gc] GC(205) Pause Young (Allocation Failure) 347M->247M(373M) 13.831ms
+[51.650s][info][gc] GC(206) Pause Young (Allocation Failure) 350M->250M(373M) 13.494ms
+[51.848s][info][gc] GC(207) Pause Young (Allocation Failure) 353M->253M(373M) 13.629ms
+[52.051s][info][gc] GC(208) Pause Young (Allocation Failure) 357M->257M(373M) 73.219ms
+[52.252s][info][gc] GC(209) Pause Young (Allocation Failure) 360M->260M(373M) 13.484ms
+[52.462s][info][gc] GC(210) Pause Young (Allocation Failure) 363M->263M(373M) 14.160ms
+[52.660s][info][gc] GC(211) Pause Young (Allocation Failure) 366M->266M(376M) 12.718ms
+[53.360s][info][gc] GC(212) Pause Full (Allocation Failure) 266M->263M(628M) 700.683ms
+[53.942s][info][gc] GC(213) Pause Young (Allocation Failure) 433M->269M(628M) 267.600ms
+[54.254s][info][gc] GC(214) Pause Young (Allocation Failure) 442M->274M(628M) 78.543ms
+[54.761s][info][gc] GC(215) Pause Young (Allocation Failure) 448M->279M(628M) 26.495ms
+[55.138s][info][gc] GC(216) Pause Young (Allocation Failure) 452M->285M(628M) 76.774ms
+[55.451s][info][gc] GC(217) Pause Young (Allocation Failure) 458M->290M(628M) 72.566ms
+[55.774s][info][gc] GC(218) Pause Young (Allocation Failure) 463M->295M(628M) 24.724ms
+[56.142s][info][gc] GC(219) Pause Young (Allocation Failure) 469M->300M(628M) 82.937ms
+[56.461s][info][gc] GC(220) Pause Young (Allocation Failure) 473M->305M(628M) 20.520ms
+[56.776s][info][gc] GC(221) Pause Young (Allocation Failure) 479M->310M(628M) 26.808ms
+[57.143s][info][gc] GC(222) Pause Young (Allocation Failure) 484M->315M(628M) 70.484ms
+[57.654s][info][gc] GC(223) Pause Young (Allocation Failure) 489M->321M(628M) 82.699ms
+[57.977s][info][gc] GC(224) Pause Young (Allocation Failure) 494M->326M(628M) 24.268ms
+[58.342s][info][gc] GC(225) Pause Young (Allocation Failure) 499M->331M(628M) 79.471ms
+[58.664s][info][gc] GC(226) Pause Young (Allocation Failure) 504M->336M(628M) 24.828ms
+[58.974s][info][gc] GC(227) Pause Young (Allocation Failure) 509M->341M(628M) 24.250ms
+[59.342s][info][gc] GC(228) Pause Young (Allocation Failure) 514M->346M(628M) 70.657ms
+[59.662s][info][gc] GC(229) Pause Young (Allocation Failure) 520M->351M(628M) 24.117ms
+[59.982s][info][gc] GC(230) Pause Young (Allocation Failure) 525M->356M(628M) 24.259ms
+[60.340s][info][gc] GC(231) Pause Young (Allocation Failure) 529M->361M(628M) 70.377ms
+[60.752s][info][gc] GC(232) Pause Young (Allocation Failure) 534M->366M(628M) 91.084ms
+[61.066s][info][gc] GC(233) Pause Young (Allocation Failure) 540M->371M(628M) 23.935ms
+[61.447s][info][gc] GC(234) Pause Young (Allocation Failure) 545M->376M(628M) 81.819ms
+[61.747s][info][gc] GC(235) Pause Young (Allocation Failure) 550M->381M(628M) 59.512ms
+[62.082s][info][gc] GC(236) Pause Young (Allocation Failure) 555M->386M(628M) 24.632ms
+[62.450s][info][gc] GC(237) Pause Young (Allocation Failure) 560M->391M(628M) 80.260ms
+[62.762s][info][gc] GC(238) Pause Young (Allocation Failure) 565M->396M(628M) 23.600ms
+[63.149s][info][gc] GC(239) Pause Young (Allocation Failure) 570M->401M(628M) 70.838ms
+[63.473s][info][gc] GC(240) Pause Young (Allocation Failure) 575M->407M(628M) 24.000ms
+[63.842s][info][gc] GC(241) Pause Young (Allocation Failure) 580M->411M(628M) 70.017ms
+[64.166s][info][gc] GC(242) Pause Young (Allocation Failure) 585M->417M(628M) 24.438ms
+[64.545s][info][gc] GC(243) Pause Young (Allocation Failure) 590M->422M(628M) 80.736ms
+[64.867s][info][gc] GC(244) Pause Young (Allocation Failure) 595M->427M(628M) 23.889ms
+[65.178s][info][gc] GC(245) Pause Young (Allocation Failure) 600M->432M(628M) 23.183ms
+[65.547s][info][gc] GC(246) Pause Young (Allocation Failure) 605M->437M(628M) 71.085ms
+[65.878s][info][gc] GC(247) Pause Young (Allocation Failure) 610M->442M(628M) 23.315ms
+[66.235s][info][gc] GC(248) Pause Young (Allocation Failure) 615M->447M(628M) 70.847ms
+[66.556s][info][gc] GC(249) Pause Young (Allocation Failure) 620M->452M(632M) 71.163ms
+[67.537s][info][gc] GC(250) Pause Full (Allocation Failure) 452M->452M(1056M) 980.637ms
+[68.386s][info][gc] GC(251) Pause Young (Allocation Failure) 728M->460M(1056M) 332.754ms
+[68.973s][info][gc] GC(252) Pause Young (Allocation Failure) 752M->469M(1056M) 101.446ms
+[69.539s][info][gc] GC(253) Pause Young (Allocation Failure) 760M->477M(1056M) 72.816ms
+[70.068s][info][gc] GC(254) Pause Young (Allocation Failure) 769M->486M(1056M) 93.625ms
+[70.645s][info][gc] GC(255) Pause Young (Allocation Failure) 777M->494M(1056M) 96.963ms
+[71.166s][info][gc] GC(256) Pause Young (Allocation Failure) 786M->502M(1056M) 96.233ms
+[71.749s][info][gc] GC(257) Pause Young (Allocation Failure) 794M->511M(1056M) 97.446ms
+[72.274s][info][gc] GC(258) Pause Young (Allocation Failure) 802M->519M(1056M) 38.627ms
+[72.865s][info][gc] GC(259) Pause Young (Allocation Failure) 811M->528M(1056M) 95.250ms
+[73.460s][info][gc] GC(260) Pause Young (Allocation Failure) 819M->536M(1056M) 107.116ms
+[74.050s][info][gc] GC(261) Pause Young (Allocation Failure) 828M->545M(1056M) 94.461ms
+[74.651s][info][gc] GC(262) Pause Young (Allocation Failure) 836M->553M(1056M) 86.097ms
+[75.244s][info][gc] GC(263) Pause Young (Allocation Failure) 845M->562M(1056M) 88.214ms
+[75.934s][info][gc] GC(264) Pause Young (Allocation Failure) 853M->570M(1056M) 86.856ms
+[76.473s][info][gc] GC(265) Pause Young (Allocation Failure) 862M->579M(1056M) 97.644ms
+[77.067s][info][gc] GC(266) Pause Young (Allocation Failure) 870M->587M(1056M) 87.495ms
+[77.657s][info][gc] GC(267) Pause Young (Allocation Failure) 879M->596M(1056M) 97.801ms
+[78.235s][info][gc] GC(268) Pause Young (Allocation Failure) 887M->604M(1056M) 95.551ms
+[78.770s][info][gc] GC(269) Pause Young (Allocation Failure) 895M->612M(1056M) 86.811ms
+[79.348s][info][gc] GC(270) Pause Young (Allocation Failure) 904M->621M(1056M) 84.324ms
+[79.946s][info][gc] GC(271) Pause Young (Allocation Failure) 912M->629M(1056M) 87.075ms
+[80.465s][info][gc] GC(272) Pause Young (Allocation Failure) 921M->638M(1056M) 86.747ms
+[81.050s][info][gc] GC(273) Pause Young (Allocation Failure) 929M->646M(1056M) 86.469ms
+[81.852s][info][gc] GC(274) Pause Young (Allocation Failure) 937M->654M(1056M) 105.812ms
+[82.464s][info][gc] GC(275) Pause Young (Allocation Failure) 946M->663M(1056M) 95.417ms
+[83.049s][info][gc] GC(276) Pause Young (Allocation Failure) 954M->671M(1056M) 97.131ms
+[83.583s][info][gc] GC(277) Pause Young (Allocation Failure) 963M->680M(1056M) 41.044ms
+[84.162s][info][gc] GC(278) Pause Young (Allocation Failure) 971M->688M(1056M) 85.209ms
+2026-12-28T21:04:20.740Z  INFO 1 --- [           main] com.example.demo.DataSeeder              : seed done: 2000000 rows in 62428 ms
+[87.783s][info][gc] GC(279) Pause Young (Allocation Failure) 980M->815M(1107M) 348.632ms
+[89.548s][info][gc] GC(280) Pause Full (Allocation Failure) 815M->815M(1386M) 1765.009ms
+[93.055s][info][gc] GC(281) Pause Young (Allocation Failure) 1162M->1386M(1386M) 1616.699ms
+[95.845s][info][gc] GC(282) Pause Full (Allocation Failure) 1386M->1009M(1386M) 2789.828ms
+[101.650s][info][gc] GC(283) Pause Full (Allocation Failure) 1386M->1220M(1386M) 3794.853ms
+[106.357s][info][gc] GC(284) Pause Full (Allocation Failure) 1386M->935M(1386M) 2113.449ms
+2026-12-28T21:04:45.015Z  INFO 1 --- [           main] com.example.demo.DataSeeder              : boot complete: 2000000 indexed; total 86703 ms
+[175.403s][info][gc] GC(285) Pause Young (Allocation Failure) 1318M->1318M(1386M) 0.032ms
+[178.069s][info][gc] GC(286) Pause Full (Allocation Failure) 1318M->974M(1386M) 2665.408ms

@@ -13,7 +13,8 @@ Phases
 import argparse, datetime, json, os, random, subprocess, sys, time
 
 NS = "startup-bench"
-JAVA, PY = "springboot-demo:v1", "spacy-ai:v1"
+REPO = os.environ.get("IMAGE_REPO", "")  # e.g. 123456789012.dkr.ecr.us-east-1.amazonaws.com/
+JAVA, PY = REPO + "springboot-demo:v1", REPO + "spacy-ai:v1"
 # name: (image, request, limit, boost label, extra env)
 VARIANTS = {
     "java-control":     (JAVA, "500m", "500m", None, {}),
@@ -25,7 +26,11 @@ VARIANTS = {
     "spacy-limit-1000": (PY, "500m", "1000m", None, {}),
     "spacy-limit":      (PY, "500m", "2000m", None, {}),
     "spacy-webhook":    (PY, "500m", "500m", "to-2000m", {}),
+    # Boost only the request and leave the limit high (used by cluster_benchmark.py).
+    "java-request":     (JAVA, "500m", "2000m", "to-2000m", {}),
+    "spacy-request":    (PY, "500m", "2000m", "to-2000m", {}),
 }
+LAPTOP = [v for v in VARIANTS if not v.endswith("-request")]
 CLOSE = ["java-limit", "java-webhook"]  # too close to call with few runs: these get every round
 BUSY = ["java-limit", "java-webhook", "spacy-limit", "spacy-webhook"]
 NOISE_REQUEST = "6500m"
@@ -115,10 +120,18 @@ def cgroup(name, *files):
     return out
 
 
-def run_one(phase, rnd, variant):
-    name = f"{phase}-{rnd}-{variant}"
+def pin(m, node):
+    """Tie a pod manifest to one node (the scheduler still checks that its request fits)."""
+    if node:
+        m["spec"]["nodeSelector"] = {"kubernetes.io/hostname": node}
+        m["spec"]["tolerations"] = [{"key": "bench", "operator": "Exists"}]
+    return m
+
+
+def run_one(phase, rnd, variant, node=None, tag=""):
+    name = f"{phase}-{rnd}-{variant}{tag}"
     kubectl("-n", NS, "delete", "pod", name, "--ignore-not-found", "--grace-period=1")
-    created = apply(manifest(name, variant))
+    created = apply(pin(manifest(name, variant), node))
     deadline = time.time() + 900
     while True:
         p = pod_json(name)
@@ -149,8 +162,11 @@ def run_one(phase, rnd, variant):
         t0 = time.time()
         while time.time() - t0 < 60:
             quota = cgroup(name, "cpu.max")["cpu.max"][0]
-            if quota.startswith("50000 "):
-                break
+            if VARIANTS[variant][2] == "500m":
+                if quota.startswith("50000 "):
+                    break
+            elif pod_json(name)["metadata"]["annotations"].get("scaling.example.com/reverted") == "true":
+                break  # only the request shrinks, so wait for the controller's confirmation
             time.sleep(0.5)
         rec["shrink_s"] = round(time.time() - t0, 1)
         rec["cpu_max_after"] = quota
@@ -181,7 +197,7 @@ def main():
     wait_for_ac()
     setup()
     try:
-        for phase, rounds, names in (("idle", a.rounds, list(VARIANTS)), ("busy", a.busy_rounds, BUSY)):
+        for phase, rounds, names in (("idle", a.rounds, LAPTOP), ("busy", a.busy_rounds, BUSY)):
             names = [n for n in names if not a.only or n in a.only]
             for rnd in range(1, rounds + 1):
                 order = [n for n in names if phase == "busy" or n in CLOSE or rnd <= a.other_rounds]

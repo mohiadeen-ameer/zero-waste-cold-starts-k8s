@@ -1,0 +1,86 @@
+== java-webhook {'n': 13000, 'failed': 0, 'p50': 1.15, 'p95': 4.16, 'p99': 53.92, 'max': 184.71} slow window [] []
+Picked up JAVA_TOOL_OPTIONS: -Xlog:gc
+[0.001s][info][gc] Using G1
+[0.139s][info][gc] GC(0) Pause Young (Normal) (G1 Evac
+boot complete: 2000000 indexed; total 34298 ms
+[41.856s][info][gc] GC(135) Pause Remark 1059M->1051M(1434M) 5.061ms
+[44.435s][info][gc] GC(135) Pause Cleanup 1061M->1061M(1434M) 0.291ms
+[44.436s][info][gc] GC(135) Concurrent Mark Cycle 5276.031ms
+[103.322s][info][gc] GC(136) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 1277M->1043M(1434M) 17.487ms
+== java-webhook-1p {'n': 13000, 'failed': 0, 'p50': 1.29, 'p95': 4.27, 'p99': 1652.53, 'max': 2778.86} slow window [(60.1, 2778.86, True)] [(62.68, 505.0, True)]
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -Xlog:gc
+[0.001s][info][gc] Using Serial
+[0.157s][info][gc] GC(0
+boot complete: 2000000 indexed; total 34859 ms
+[101.115s][info][gc] GC(285) Pause Young (Allocation Failure) 1288M->1288M(1386M) 0.035ms
+[103.862s][info][gc] GC(286) Pause Full (Allocation Failure) 1288M->945M(1386M) 2747.184ms
+== java-control {'n': 13000, 'failed': 0, 'p50': 2.19, 'p95': 3.95, 'p99': 1554.47, 'max': 2691.61} slow window [(66.46, 2668.82, True)] [(68.92, 503.85, True)]
+Picked up JAVA_TOOL_OPTIONS: -Xlog:gc
+[0.001s][info][gc] Using Serial
+[0.457s][info][gc] GC(0) Pause Young (Allocation F
+boot complete: 2000000 indexed; total 86703 ms
+[175.403s][info][gc] GC(285) Pause Young (Allocation Failure) 1318M->1318M(1386M) 0.032ms
+[178.069s][info][gc] GC(286) Pause Full (Allocation Failure) 1318M->974M(1386M) 2665.408ms
+GC DONE
+bench nodes: {"ip-10-42-121-57.ec2.internal": {"cpus": 4, "alloc": 3920, "name": "ip-10-42-121-57.ec2.internal", "type": "c7g.xlarge", "capacity": "SPOT"}, "ip-10-42-22-185.ec2.internal": {"cpus": 4, "alloc": 3920, "name": "ip-10-42-22-185.ec2.internal", "type": "c7g.xlarge", "capacity": "ON_DEMAND"}, "ip-10-42-25-95.ec2.internal": {"cpus": 4, "alloc": 3920, "name": "ip-10-42-25-95.ec2.internal", "type": "c7g.xlarge", "capacity": "SPOT"}}
+startup n1 idle 1 spacy-request     31s
+startup n0 idle 1 spacy-request     32s
+startup n2 full 1 spacy-request     32s
+startup n1 idle 1 java-request      39s
+startup n0 idle 1 java-request      40s
+startup n2 full 1 java-request      49s
+startup n0 full 1 spacy-request     32s
+startup n1 full 1 java-request      47s
+startup n2 idle 1 spacy-request     32s
+startup n1 full 1 spacy-request     31s
+startup n0 full 1 java-request      49s
+startup n2 idle 1 java-request      42s
+startup n2 idle 2 spacy-request     32s
+startup n0 full 2 spacy-request     32s
+startup n1 full 2 java-request      49s
+startup n2 idle 2 java-request      41s
+startup n1 full 2 spacy-request     31s
+startup n0 full 2 java-request      50s
+startup n2 full 2 spacy-request     32s
+startup n0 idle 2 spacy-request     31s
+startup n1 idle 2 java-request      40s
+startup n1 idle 2 spacy-request     32s
+startup n0 idle 2 java-request      38s
+startup n2 full 2 java-request      50s
+startup n1 full 3 spacy-request     32s
+startup n0 full 3 java-request      50s
+startup n2 full 3 java-request      48s
+startup n1 full 3 java-request      46s
+startup n0 full 3 spacy-request     32s
+startup n2 full 3 spacy-request     31s
+startup n1 idle 3 java-request      39s
+startup n0 idle 3 spacy-request     32s
+startup n2 idle 3 java-request      41s
+startup n1 idle 3 spacy-request     31s
+startup n0 idle 3 java-request      41s
+startup n2 idle 3 spacy-request     31s
+startup n0 full 4 spacy-request     32s
+startup n2 full 4 spacy-request     32s
+startup n1 full 4 java-request      49s
+startup n1 full 4 spacy-request     31s
+startup n0 full 4 java-request      49s
+startup n2 full 4 java-request      49s
+startup n1 idle 4 java-request      39s
+startup n0 idle 4 spacy-request     32s
+startup n2 idle 4 spacy-request     32s
+startup n1 idle 4 spacy-request     31s
+startup n0 idle 4 java-request      41s
+startup n2 idle 4 java-request      42s
+startup finished in 13 min
+latency n1 1 java-request    first {'n': 3000, 'failed': 0, 'p50': 1.24, 'p95': 2.09, 'p99': 6.83, 'max': 31.45} after {'n': 9000, 'failed': 0, 'p50': 1.07, 'p95': 1.47, 'p99': 2.71, 'max': 95.71}
+latency n0 1 java-request    first {'n': 3000, 'failed': 0, 'p50': 2.47, 'p95': 3.46, 'p99': 8.43, 'max': 30.99} after {'n': 9000, 'failed': 0, 'p50': 2.12, 'p95': 2.56, 'p99': 4.66, 'max': 87.97}
+latency n2 1 java-request    first {'n': 3000, 'failed': 0, 'p50': 1.56, 'p95': 2.46, 'p99': 7.01, 'max': 24.64} after {'n': 9000, 'failed': 0, 'p50': 1.22, 'p95': 1.61, 'p99': 3.72, 'max': 73.84}
+latency n1 2 java-request    first {'n': 3000, 'failed': 0, 'p50': 1.39, 'p95': 1.91, 'p99': 3.0, 'max': 26.0} after {'n': 9000, 'failed': 0, 'p50': 1.15, 'p95': 1.6, 'p99': 3.84, 'max': 50.25}
+latency n0 2 java-request    first {'n': 3000, 'failed': 0, 'p50': 2.43, 'p95': 3.06, 'p99': 4.39, 'max': 26.06} after {'n': 9000, 'failed': 0, 'p50': 2.1, 'p95': 2.61, 'p99': 6.36, 'max': 67.08}
+latency n2 2 java-request    first {'n': 3000, 'failed': 0, 'p50': 1.6, 'p95': 2.23, 'p99': 3.12, 'max': 19.24} after {'n': 9000, 'failed': 0, 'p50': 1.25, 'p95': 1.67, 'p99': 4.11, 'max': 53.71}
+latency finished in 5 min
+scaleout: 14.4 CPU-ms per request, load step 35 to 98 requests/s
+scaleout 1 spacy-request  {"before": {"n": 3135, "failed": 0, "p50": 15.75, "p95": 16.62, "p99": 17.44, "max": 35.72}, "all": {"n": 29266, "failed": 0, "p50": 16.42, "p95": 19.5, "p99": 22.93, "max": 78.79}, "slow_or_failed": 0, "last_slow_s": 0, "max_pods": 5, "final_pods": 5}
+scaleout 2 spacy-request  {"before": {"n": 3135, "failed": 0, "p50": 15.84, "p95": 16.72, "p99": 18.19, "max": 44.47}, "all": {"n": 29266, "failed": 0, "p50": 16.47, "p95": 19.6, "p99": 22.8, "max": 72.36}, "slow_or_failed": 0, "last_slow_s": 0, "max_pods": 5, "final_pods": 5}
+scaleout finished in 15 min
+ALL DONE

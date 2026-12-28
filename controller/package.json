@@ -5,6 +5,7 @@
   "type": "module",
   "description": "From-scratch mutating admission webhook + in-place resize controller for startup CPU boost",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   }
 }

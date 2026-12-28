@@ -24,7 +24,11 @@ metadata:
   labels:
     app: startup-cpu-boost
 spec:
-  replicas: 1
+  replicas: 2
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: startup-cpu-boost
@@ -34,6 +38,13 @@ spec:
         app: startup-cpu-boost
     spec:
       serviceAccountName: startup-cpu-boost
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: startup-cpu-boost
       containers:
         - name: controller
           image: startup-cpu-boost:local
@@ -81,3 +92,14 @@ spec:
         - name: webhook-certs
           secret:
             secretName: startup-cpu-boost-webhook-certs
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: startup-cpu-boost
+  namespace: startup-cpu-boost-system
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: startup-cpu-boost

@@ -12,9 +12,10 @@ Builds on the pattern popularized by Google's
 [kube-startup-cpu-boost](https://github.com/google/kube-startup-cpu-boost); this is an independent
 implementation with added measurements and Kubernetes guidance.
 
-> 🎯 **Measured in 75 runs:** a higher CPU limit alone starts Java **3.4×** and Python **2.1×** faster on an
-> idle node. On a **busy node**, the webhook's larger request starts them **1.9×** and **1.7×** faster
-> than the limit alone. **0 restarts.** See [RESULTS.md](RESULTS.md).
+> 🎯 **Measured on Amazon EKS:** with spare CPU, a higher limit alone starts Java **2.7×** and Python **2.0×** faster,
+> and the webhook adds nothing. On a **full node**, reserving the startup CPU cuts Java's start by a further **42%**.
+> Afterwards, give back the reservation but **keep the limit**: capped pods failed 41% of requests in a traffic jump,
+> and uncapped pods failed none. See [RESULTS.md](RESULTS.md).
 
 ---
 
@@ -59,10 +60,10 @@ Components:
 ```
 controller/       Node.js webhook + resize controller (zero third-party deps)
 springboot-demo/  Real Spring Boot (JVM) benchmark workload
-deploy/           CRD, RBAC, controller, webhook, boost policy, demo manifests
+deploy/           CRD, RBAC, controller, webhook, boost policy, demo manifests, AWS test cluster
 tools/            Benchmark, summary and deck scripts + live demo observer
-results/          Raw benchmark data (75 runs)
-deliverables/ Conf42 DevOps 2027 paper (.pdf, .docx) and 16-slide diagram deck (.pptx)
+results/          Raw benchmark data (AWS and laptop)
+deliverables/ Conf42 DevOps 2027 paper (.pdf, .docx) and 18-slide deck (.pptx, .pdf)
 CFP.md        Conf42 DevOps 2027 session details
 BLOG.md       Blog post
 RESULTS.md    Full benchmark results and raw evidence
@@ -96,31 +97,42 @@ See the [paper](deliverables/zero-waste-cold-starts-paper.pdf) and
 
 ## Measured results
 
-Mean seconds from pod creation to Ready, on kind (Kubernetes 1.34). Full data in [RESULTS.md](RESULTS.md).
+Mean seconds from container start to Ready on Amazon EKS, 12 runs each. Full data in [RESULTS.md](RESULTS.md).
 
-| CPU setting | Java, idle node | Python AI, idle node | Java, busy node | Python AI, busy node |
-| --- | --- | --- | --- | --- |
-| Control (500m) | 53.8 | 28.4 | not run | not run |
-| Limit only (500m request, 2000m limit) | 16.0 | 13.8 | 135.8 | 78.4 |
-| Webhook + resize (2000m, then 500m) | 15.9 | 13.4 | **71.8** | **45.4** |
+| Setup | Java, idle node | Python AI, idle node | Java, full node | Python AI, full node | Requests failed in a traffic jump (Python AI) |
+| --- | --- | --- | --- | --- | --- |
+| Control (500m) | 108.6 | 61.6 | 109.8 | 61.8 | 53% |
+| Limit only (500m request, 2000m limit) | 39.5 | 30.8 | 81.8 | 35.7 | **0%** |
+| Boost and cap (2000m, then 500m) | 39.5 | 30.7 | **47.3** | **30.8** | 41% |
+| **Boost, keep the limit** (request 2000m then 500m, limit 2000m) | 39.8 | 31.1 | **47.8** | **31.2** | **0%** |
 
-The limit provides the speed, and the request protects it when CPU is scarce. If your nodes always have
-spare CPU, raise the limit and skip the webhook. Use in-place resize when pods start on busy nodes, or must
-be capped once they are running.
+**Which setup to use**
 
-Python's startup uses about one core, so a 1000m limit is enough for it. Java uses about 1.7.
+1. Measure the cores your startup uses, and raise the limit to match. Here Java used about 1.7 and Python 1.
+2. If your nodes always have spare CPU, stop there. You do not need this project.
+3. If pods start on full nodes, add the boost and keep the high limit in the manifest:
+
+```yaml
+resources:
+  requests: { cpu: 500m }    # boosted to 2000m during startup, then given back
+  limits:   { cpu: "2" }     # kept, so the pod can absorb a traffic jump
+```
+
+A manifest with a 500m limit gets boost and cap instead. Use that only if a policy requires it, and load-test the
+autoscaler first.
 
 ## Production guardrails
 
 - **RBAC** — run the controller in a dedicated namespace under non-root container; grant a
   ClusterRole scoped to `pods`, `pods/resize`, and `startupcpuboosts` only.
-- **QoS class** — a boost must not change the pod's QoS class. If it does, Kubernetes rejects the shrink and
-  the pod stays boosted (tested; see [RESULTS.md](RESULTS.md)).
-- **JVM sizing** — the JVM sizes its GC and thread pools from the boosted CPU and keeps them after the
-  shrink. `-XX:ActiveProcessorCount=<steady-state-cores>` avoids that and cost about one second here
-  (16.8 s vs 15.9 s). Measure it on your service.
-- **HPA** — CPU scaling already discounts pods that are not Ready. Make readiness wait for warm-up, and add
-  `behavior.scaleUp.stabilizationWindowSeconds` only if you still see false scale-outs.
+- **QoS class** — a boost must not change the pod's QoS class, because Kubernetes would reject the shrink
+  and the pod would stay boosted. The webhook refuses such boosts and returns a warning.
+- **Availability** — two controller replicas run by default. A pod counts as released only after the kubelet
+  confirms the original CPU.
+- **JVM sizing** — with one processor, Java picks the Serial collector, and one full collection stopped our service
+  for about 2.7 s. `-XX:ActiveProcessorCount=1` causes this too. Keeping the 2000m limit avoids the question.
+- **HPA** — a pod capped at its request never reports more than 100%, so the autoscaler adds pods slowly. Keep the
+  limit high. CPU scaling already discounts pods that are not Ready, so make readiness wait for warm-up.
 - **Memory** — boost CPU only; memory limits cannot safely shrink in place (OOM risk).
 - **Cluster Autoscaler** — prefer static node pools or deliberate headroom; boosted requests can
   otherwise trigger node churn.

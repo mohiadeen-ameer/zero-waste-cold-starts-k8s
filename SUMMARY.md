@@ -8,7 +8,7 @@
 
 ## 1. Project at a glance
 
-- **Title:** Zero-Waste Cold Starts on Kubernetes — Taming Java & AI Spikes via In-Place Pod Vertical Scaling
+- **Title:** Zero-Waste Cold Starts on Kubernetes: When In-Place Pod Resize Actually Pays
 - **Target:** Conf42 DevOps 2027 (accepted; January 21, 2027)
 - **Speaker:** Mohiadeen Ameerkhan — Dell Technologies — Principal Software Engineer — Round Rock, Texas
 - **Links:** https://www.linkedin.com/in/mohiadeen-ameer/ · https://github.com/mohiadeen-ameer · https://scholar.google.com/citations?user=u-GiG08AAAAJ
@@ -23,8 +23,8 @@
 
 | File | What it is |
 | --- | --- |
-| `deliverables/zero-waste-cold-starts-paper.pdf`, `.docx` | Conf42 DevOps 2027 paper (8 sections) |
-| `deliverables/zero-waste-cold-starts-deck.pptx` | 16-slide diagram deck (10×5.625", Google-Slides style) |
+| `deliverables/zero-waste-cold-starts-paper.pdf`, `.docx` | Conf42 DevOps 2027 paper (9 sections) |
+| `deliverables/zero-waste-cold-starts-deck.pptx`, `.pdf` | 18-slide deck with speaker notes |
 | `CFP.md` | Conf42 DevOps 2027 session details |
 | `BLOG.md` | Blog post |
 | `README.md` | Project README (with mermaid diagram) |
@@ -46,8 +46,8 @@
 - **Kubernetes:** alpha 1.27–1.32 (opt-in via the `InPlacePodVerticalScaling` feature gate); beta
   (default-on) 1.33; GA 1.35.
 - **JVM processor count** derives from the cgroup CPU *quota* (`cpu.max`), not requests/shares —
-  JDK-8281181. The fix for post-scale-down thread bloat (`-XX:ActiveProcessorCount`) has a
-  **measured trade-off** (see §4 below).
+  JDK-8281181. Forcing one processor with
+  `-XX:ActiveProcessorCount=1` selects the Serial collector, which paused the service for about 2.7 s.
 - **Memory limits cannot safely shrink** in place (OOM risk) — the POC boosts CPU only.
 - **HPA** CPU scaling discounts pods that are not Ready; make readiness wait for warm-up.
 - **QoS class** cannot change on resize. A boost that changes it can never be reversed (tested).
@@ -59,49 +59,47 @@
 
 ---
 
-## 4. Benchmark (75 runs; raw data in `results/runs.jsonl`)
+## 4. Benchmark (AWS: 320 runs in `results/aws/`; laptop: 75 runs in `results/runs.jsonl`)
 
-Mean seconds from pod creation to Ready on kind (Kubernetes v1.34.0, one 10-vCPU worker):
+Mean seconds from container start to Ready on Amazon EKS (Kubernetes 1.36, `c7g.xlarge`):
 
-| Variant | Java, idle | Python AI, idle | Java, busy | Python AI, busy |
-| --- | --- | --- | --- | --- |
-| Control (500m) | 53.8 | 28.4 | not run | not run |
-| Limit only, 1000m | not run | 13.8 | not run | not run |
-| Limit only, 2000m | 16.0 | 13.8 | 135.8 | 78.4 |
-| Webhook + resize | 15.9 | 13.4 | 71.8 | 45.4 |
-| Webhook + resize, `ActiveProcessorCount=1` | 16.8 | not run | not run | not run |
-| Peak-sized (2000m) | 16.0 | not run | not run | not run |
+| Setup | Java, idle node | Python AI, idle node | Java, full node | Python AI, full node | Requests failed in a traffic jump (Python AI) |
+| --- | --- | --- | --- | --- | --- |
+| Control (500m) | 108.6 | 61.6 | 109.8 | 61.8 | 53% |
+| Limit only (500m request, 2000m limit) | 39.5 | 30.8 | 81.8 | 35.7 | **0%** |
+| Boost and cap (2000m, then 500m) | 39.5 | 30.7 | **47.3** | **30.8** | 41% |
+| **Boost, keep the limit** (request 2000m then 500m, limit 2000m) | 39.8 | 31.1 | **47.8** | **31.2** | **0%** |
 
-Zero restarts in all runs; all 30 boosted runs returned to 500m within about two seconds of Ready.
+No restarts in the startup or response-time runs. All 120 boosted startups shrank within about a second of Ready.
 
-**Conclusion:** the limit provides the speed; the request protects it when CPU is scarce.
+**Conclusion:** the limit provides the speed; the request protects it when CPU is scarce; keep the limit afterwards.
 
 ---
 
 ## 5. Points to keep consistent
 
-1. On an idle node, the webhook adds no speed over a higher limit. Do not credit it with the 3.4×.
-2. The webhook's gain (1.9× Java, 1.7× Python) applies to busy nodes only.
-3. The mechanism is not new (see Google's `kube-startup-cpu-boost`); the contribution is the measurement.
-4. The earlier 3-run figures (20.3 / 30.0 / 62.3 / 34.3 s) are superseded.
+1. With spare CPU, the webhook adds no speed over a higher limit. Do not credit it with the 2.7×.
+2. The webhook's startup gain (42% for Java, 14% for Python) applies to full nodes only.
+3. The recommended setup is "boost, keep the limit", not "boost and cap".
+4. The autoscaling result is for the Python service, two rounds, on nodes with spare CPU.
+5. The mechanism is not new (see Google's `kube-startup-cpu-boost`); the contribution is the measurement.
 
 ---
 
 ## 6. Review checklist
 
 1. **Factual accuracy** of the version claims in §3 and the numbers in §4.
-2. **Consistency** across the paper, `README.md`, `RESULTS.md`, `BLOG.md` and `CFP.md`.
-3. **The deck still uses the superseded figures** and needs its own update.
-4. **Unsupported claims:** flag anything stated as fact without a source or a measurement.
+2. **Consistency** across the paper, the deck, `README.md`, `RESULTS.md`, `BLOG.md` and `CFP.md`.
+3. **Unsupported claims:** flag anything stated as fact without a source or a measurement.
 
 ---
 
 ## 7. Known limitations
 
-- One laptop with a single worker node; not a multi-node production cluster.
-- The busy node is a worst case with one synthetic noise pod.
-- Latency after the shrink, autoscaler behavior and cost were not measured.
-- Single-replica controller without leader election.
+- One instance type in one region, plus one laptop; not a production cluster.
+- The full node is a worst case with one synthetic neighbor.
+- "Boost, keep the limit" ran after the other variants, and has no half-busy or laptop runs.
+- Cost is calculated from list prices.
 
 ---
 
@@ -111,7 +109,9 @@ Zero restarts in all runs; all 30 boosted runs returned to 500m within about two
 # earlier paper draft (writes zero-waste-cold-starts-paper-v1.docx, not the current paper)
 python3 tools/generate_paper.py
 # deck
-python3 tools/generate_deck_detailed.py
+npm install pptxgenjs jszip
+python3 tools/summarize_aws.py --json > aws.json
+node tools/generate_deck.js aws.json deliverables/zero-waste-cold-starts-deck.pptx
 # benchmark (after make cluster/images/load/deploy)
 python3 tools/full_benchmark.py results/my-runs.jsonl
 python3 tools/summarize_benchmark.py results/my-runs.jsonl

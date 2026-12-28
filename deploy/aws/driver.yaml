@@ -1,0 +1,27 @@
+# The benchmark driver. ${IMAGE_REPO} is the registry prefix (empty for local images), ${ARGS} the tests to run.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: bench-driver, namespace: default }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: bench-driver }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-admin }  # throwaway cluster only
+subjects: [{ kind: ServiceAccount, name: bench-driver, namespace: default }]
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: bench-driver, namespace: default }
+spec:
+  serviceAccountName: bench-driver
+  restartPolicy: Never
+  containers:
+    - name: driver
+      image: ${IMAGE_REPO}bench-driver:v1
+      imagePullPolicy: IfNotPresent
+      # Stay up afterwards so the results can be copied out.
+      command: ["sh", "-c", "python -u /bench/cluster_benchmark.py ${ARGS}; sleep 86400"]
+      env: [{ name: IMAGE_REPO, value: "${IMAGE_REPO}" }, { name: HOME, value: /tmp }]
+      resources: { requests: { cpu: 200m, memory: 256Mi } }
+      volumeMounts: [{ name: data, mountPath: /data }]
+  volumes: [{ name: data, emptyDir: {} }]

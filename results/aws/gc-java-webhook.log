@@ -1,0 +1,236 @@
+Picked up JAVA_TOOL_OPTIONS: -Xlog:gc
+[0.001s][info][gc] Using G1
+[0.139s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 6M->1M(33M) 1.414ms
+[0.217s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 12M->2M(33M) 1.498ms
+[0.506s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 19M->3M(33M) 3.254ms
+[0.749s][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 19M->4M(33M) 7.987ms
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-28T21:02:57.439Z  INFO 1 --- [           main] com.example.demo.DemoApplication         : Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.13 with PID 1 (/app/app.jar started by ? in /app)
+2026-12-28T21:02:57.441Z  INFO 1 --- [           main] com.example.demo.DemoApplication         : No active profile set, falling back to 1 default profile: "default"
+[0.869s][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 20M->5M(33M) 3.227ms
+[0.997s][info][gc] GC(5) Pause Young (Normal) (GCLocker Initiated GC) 22M->6M(40M) 3.048ms
+[1.182s][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 28M->8M(40M) 3.591ms
+[1.452s][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 29M->10M(40M) 4.404ms
+[1.604s][info][gc] GC(8) Pause Young (Concurrent Start) (Metadata GC Threshold) 29M->11M(40M) 3.227ms
+[1.604s][info][gc] GC(9) Concurrent Mark Cycle
+[1.646s][info][gc] GC(9) Pause Remark 13M->13M(40M) 9.935ms
+[1.652s][info][gc] GC(9) Pause Cleanup 13M->13M(40M) 0.043ms
+[1.652s][info][gc] GC(9) Concurrent Mark Cycle 48.074ms
+[1.860s][info][gc] GC(10) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 33M->13M(40M) 2.662ms
+2026-12-28T21:02:58.458Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T21:02:58.501Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 1 JPA repository interface.
+[2.075s][info][gc] GC(11) Pause Young (Mixed) (G1 Evacuation Pause) 34M->13M(48M) 4.513ms
+[2.317s][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 38M->14M(48M) 4.015ms
+2026-12-28T21:02:59.152Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-28T21:02:59.164Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T21:02:59.164Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-28T21:02:59.191Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28T21:02:59.192Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1669 ms
+[2.635s][info][gc] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 39M->17M(48M) 15.652ms
+[2.862s][info][gc] GC(14) Pause Young (Normal) (G1 Evacuation Pause) 41M->18M(48M) 5.079ms
+2026-12-28T21:02:59.497Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-28T21:02:59.568Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+[3.000s][info][gc] GC(15) Pause Young (Concurrent Start) (Metadata GC Threshold) 35M->18M(59M) 4.286ms
+[3.000s][info][gc] GC(16) Concurrent Mark Cycle
+[3.035s][info][gc] GC(16) Pause Remark 21M->21M(59M) 14.169ms
+2026-12-28T21:02:59.621Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+[3.046s][info][gc] GC(16) Pause Cleanup 22M->22M(59M) 0.054ms
+[3.046s][info][gc] GC(16) Concurrent Mark Cycle 46.419ms
+[3.255s][info][gc] GC(17) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 51M->19M(59M) 4.042ms
+2026-12-28T21:02:59.907Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T21:02:59.934Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+[3.473s][info][gc] GC(18) Pause Young (Mixed) (G1 Evacuation Pause) 51M->20M(59M) 7.829ms
+2026-12-28T21:03:00.121Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:demo user=SA
+2026-12-28T21:03:00.122Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[3.675s][info][gc] GC(19) Pause Young (Normal) (G1 Evacuation Pause) 52M->20M(59M) 3.627ms
+[3.882s][info][gc] GC(20) Pause Young (Normal) (G1 Evacuation Pause) 52M->21M(59M) 3.910ms
+[4.139s][info][gc] GC(21) Pause Young (Normal) (G1 Evacuation Pause) 53M->22M(71M) 3.737ms
+2026-12-28T21:03:00.842Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T21:03:00.872Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[4.343s][info][gc] GC(22) Pause Young (Concurrent Start) (Metadata GC Threshold) 50M->23M(71M) 4.299ms
+[4.343s][info][gc] GC(23) Concurrent Mark Cycle
+[4.376s][info][gc] GC(23) Pause Remark 27M->27M(71M) 4.934ms
+[4.391s][info][gc] GC(23) Pause Cleanup 29M->29M(71M) 0.048ms
+[4.392s][info][gc] GC(23) Concurrent Mark Cycle 48.429ms
+[4.693s][info][gc] GC(24) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 61M->25M(71M) 6.411ms
+[5.022s][info][gc] GC(25) Pause Young (Mixed) (G1 Evacuation Pause) 61M->27M(72M) 10.048ms
+2026-12-28T21:03:01.841Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-28T21:03:01.905Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+[5.348s][info][gc] GC(26) Pause Young (Normal) (G1 Evacuation Pause) 64M->29M(72M) 11.917ms
+2026-12-28T21:03:01.942Z  INFO 1 --- [           main] com.example.demo.DemoApplication         : Started DemoApplication in 4.958 seconds (process running for 5.361)
+2026-12-28T21:03:02.020Z  INFO 1 --- [           main] com.example.demo.DataSeeder              : seed start: customers=2000000 availableProcessors=2
+2026-12-28T21:03:02.137Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T21:03:02.138Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T21:03:02.139Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[5.955s][info][gc] GC(27) Pause Young (Concurrent Start) (G1 Evacuation Pause) 65M->31M(88M) 8.462ms
+[5.955s][info][gc] GC(28) Concurrent Mark Cycle
+[5.996s][info][gc] GC(28) Pause Remark 34M->34M(88M) 4.883ms
+[6.057s][info][gc] GC(28) Pause Cleanup 35M->35M(88M) 0.086ms
+[6.061s][info][gc] GC(28) Concurrent Mark Cycle 106.871ms
+[6.540s][info][gc] GC(29) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 75M->32M(88M) 8.992ms
+[6.905s][info][gc] GC(30) Pause Young (Mixed) (G1 Evacuation Pause) 79M->33M(88M) 7.673ms
+[7.167s][info][gc] GC(31) Pause Young (Concurrent Start) (G1 Evacuation Pause) 78M->35M(88M) 14.718ms
+[7.167s][info][gc] GC(32) Concurrent Mark Cycle
+[7.241s][info][gc] GC(32) Pause Remark 45M->45M(88M) 5.580ms
+[7.280s][info][gc] GC(32) Pause Cleanup 54M->54M(88M) 0.093ms
+[7.280s][info][gc] GC(32) Concurrent Mark Cycle 113.383ms
+[7.388s][info][gc] GC(33) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 80M->36M(88M) 5.266ms
+[7.550s][info][gc] GC(34) Pause Young (Mixed) (G1 Evacuation Pause) 81M->37M(90M) 10.069ms
+[7.684s][info][gc] GC(35) Pause Young (Concurrent Start) (G1 Evacuation Pause) 83M->39M(124M) 5.502ms
+[7.684s][info][gc] GC(36) Concurrent Mark Cycle
+[7.753s][info][gc] GC(36) Pause Remark 50M->50M(124M) 5.003ms
+[7.780s][info][gc] GC(36) Pause Cleanup 57M->57M(124M) 0.084ms
+[7.780s][info][gc] GC(36) Concurrent Mark Cycle 96.186ms
+[7.950s][info][gc] GC(37) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 108M->42M(124M) 6.340ms
+[8.094s][info][gc] GC(38) Pause Young (Mixed) (G1 Evacuation Pause) 108M->43M(124M) 9.874ms
+[8.230s][info][gc] GC(39) Pause Young (Normal) (G1 Evacuation Pause) 110M->45M(124M) 6.542ms
+[8.355s][info][gc] GC(40) Pause Young (Normal) (G1 Evacuation Pause) 112M->48M(124M) 6.994ms
+[8.465s][info][gc] GC(41) Pause Young (Concurrent Start) (G1 Evacuation Pause) 115M->50M(188M) 7.493ms
+[8.465s][info][gc] GC(42) Concurrent Mark Cycle
+[8.560s][info][gc] GC(42) Pause Remark 72M->72M(170M) 4.272ms
+[8.591s][info][gc] GC(42) Pause Cleanup 84M->84M(170M) 0.076ms
+[8.592s][info][gc] GC(42) Concurrent Mark Cycle 127.102ms
+[8.725s][info][gc] GC(43) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 145M->54M(170M) 8.134ms
+[8.872s][info][gc] GC(44) Pause Young (Mixed) (G1 Evacuation Pause) 148M->56M(170M) 9.963ms
+[9.003s][info][gc] GC(45) Pause Young (Normal) (G1 Evacuation Pause) 149M->60M(170M) 9.053ms
+[9.121s][info][gc] GC(46) Pause Young (Normal) (G1 Evacuation Pause) 152M->64M(170M) 9.416ms
+[9.228s][info][gc] GC(47) Pause Young (Concurrent Start) (G1 Evacuation Pause) 156M->67M(283M) 9.695ms
+[9.228s][info][gc] GC(48) Concurrent Mark Cycle
+[9.350s][info][gc] GC(48) Pause Remark 109M->109M(227M) 8.417ms
+[9.385s][info][gc] GC(48) Pause Cleanup 137M->137M(227M) 0.092ms
+[9.386s][info][gc] GC(48) Concurrent Mark Cycle 158.387ms
+[9.471s][info][gc] GC(49) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 193M->71M(227M) 10.605ms
+[9.614s][info][gc] GC(50) Pause Young (Mixed) (G1 Evacuation Pause) 196M->74M(227M) 12.380ms
+[9.744s][info][gc] GC(51) Pause Young (Normal) (G1 Evacuation Pause) 198M->78M(227M) 11.639ms
+[9.875s][info][gc] GC(52) Pause Young (Normal) (G1 Evacuation Pause) 205M->82M(227M) 10.226ms
+[10.010s][info][gc] GC(53) Pause Young (Concurrent Start) (G1 Evacuation Pause) 205M->87M(433M) 12.960ms
+[10.010s][info][gc] GC(54) Concurrent Mark Cycle
+[10.151s][info][gc] GC(54) Pause Remark 142M->142M(294M) 12.228ms
+[10.192s][info][gc] GC(54) Pause Cleanup 174M->174M(294M) 0.098ms
+[10.192s][info][gc] GC(54) Concurrent Mark Cycle 182.437ms
+[10.284s][info][gc] GC(55) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 254M->92M(294M) 11.699ms
+[10.442s][info][gc] GC(56) Pause Young (Mixed) (G1 Evacuation Pause) 253M->96M(294M) 14.763ms
+[10.597s][info][gc] GC(57) Pause Young (Normal) (G1 Evacuation Pause) 257M->102M(294M) 14.683ms
+[10.751s][info][gc] GC(58) Pause Young (Normal) (G1 Evacuation Pause) 261M->107M(294M) 15.362ms
+[10.906s][info][gc] GC(59) Pause Young (Concurrent Start) (G1 Evacuation Pause) 267M->113M(507M) 16.237ms
+[10.906s][info][gc] GC(60) Concurrent Mark Cycle
+[11.041s][info][gc] GC(60) Pause Remark 220M->220M(380M) 4.405ms
+[11.093s][info][gc] GC(60) Pause Cleanup 259M->259M(380M) 0.107ms
+[11.094s][info][gc] GC(60) Concurrent Mark Cycle 188.420ms
+[11.168s][info][gc] GC(61) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 325M->121M(380M) 16.821ms
+[11.366s][info][gc] GC(62) Pause Young (Mixed) (G1 Evacuation Pause) 331M->126M(380M) 18.750ms
+[11.563s][info][gc] GC(63) Pause Young (Normal) (G1 Evacuation Pause) 335M->134M(380M) 18.755ms
+[11.758s][info][gc] GC(64) Pause Young (Normal) (G1 Evacuation Pause) 341M->141M(380M) 19.831ms
+[11.951s][info][gc] GC(65) Pause Young (Concurrent Start) (G1 Evacuation Pause) 348M->148M(591M) 19.851ms
+[11.951s][info][gc] GC(66) Concurrent Mark Cycle
+[12.123s][info][gc] GC(66) Pause Remark 294M->294M(497M) 4.387ms
+[12.182s][info][gc] GC(66) Pause Cleanup 344M->344M(497M) 0.132ms
+[12.183s][info][gc] GC(66) Concurrent Mark Cycle 231.473ms
+[12.281s][info][gc] GC(67) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 425M->157M(497M) 21.636ms
+[12.534s][info][gc] GC(68) Pause Young (Mixed) (G1 Evacuation Pause) 432M->164M(497M) 23.976ms
+[12.787s][info][gc] GC(69) Pause Young (Normal) (G1 Evacuation Pause) 437M->174M(497M) 24.310ms
+[13.040s][info][gc] GC(70) Pause Young (Normal) (G1 Evacuation Pause) 445M->183M(497M) 25.261ms
+[13.290s][info][gc] GC(71) Pause Young (Normal) (G1 Evacuation Pause) 454M->192M(677M) 25.377ms
+[13.692s][info][gc] GC(72) Pause Young (Normal) (G1 Evacuation Pause) 572M->204M(677M) 28.206ms
+[14.033s][info][gc] GC(73) Pause Young (Normal) (G1 Evacuation Pause) 581M->217M(677M) 30.232ms
+[14.372s][info][gc] GC(74) Pause Young (Normal) (G1 Evacuation Pause) 590M->229M(677M) 32.007ms
+[14.708s][info][gc] GC(75) Pause Young (Normal) (G1 Evacuation Pause) 599M->241M(677M) 34.138ms
+[15.043s][info][gc] GC(76) Pause Young (Normal) (G1 Evacuation Pause) 611M->253M(724M) 32.906ms
+[15.412s][info][gc] GC(77) Pause Young (Normal) (G1 Evacuation Pause) 652M->266M(724M) 33.814ms
+[15.769s][info][gc] GC(78) Pause Young (Normal) (G1 Evacuation Pause) 664M->279M(724M) 33.639ms
+[16.126s][info][gc] GC(79) Pause Young (Concurrent Start) (G1 Evacuation Pause) 676M->292M(727M) 34.876ms
+[16.126s][info][gc] GC(80) Concurrent Mark Cycle
+[16.459s][info][gc] GC(80) Pause Remark 640M->640M(727M) 4.521ms
+[16.535s][info][gc] GC(81) Pause Young (Normal) (G1 Evacuation Pause) 687M->303M(738M) 37.605ms
+[16.599s][info][gc] GC(80) Pause Cleanup 377M->377M(738M) 0.190ms
+[16.601s][info][gc] GC(80) Concurrent Mark Cycle 474.468ms
+[16.899s][info][gc] GC(82) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 698M->317M(750M) 36.425ms
+[17.254s][info][gc] GC(83) Pause Young (Mixed) (G1 Evacuation Pause) 711M->326M(806M) 37.309ms
+[17.679s][info][gc] GC(84) Pause Young (Normal) (G1 Evacuation Pause) 764M->339M(816M) 36.445ms
+[18.062s][info][gc] GC(85) Pause Young (Normal) (G1 Evacuation Pause) 772M->353M(825M) 37.004ms
+[18.437s][info][gc] GC(86) Pause Young (Concurrent Start) (G1 Evacuation Pause) 782M->366M(835M) 37.480ms
+[18.437s][info][gc] GC(87) Concurrent Mark Cycle
+[18.867s][info][gc] GC(88) Pause Young (Normal) (G1 Evacuation Pause) 791M->379M(875M) 38.181ms
+[18.904s][info][gc] GC(87) Pause Remark 405M->405M(875M) 4.656ms
+[19.039s][info][gc] GC(87) Pause Cleanup 550M->550M(875M) 0.228ms
+[19.040s][info][gc] GC(87) Concurrent Mark Cycle 603.542ms
+[19.306s][info][gc] GC(89) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 829M->393M(883M) 36.498ms
+[19.702s][info][gc] GC(90) Pause Young (Mixed) (G1 Evacuation Pause) 837M->404M(894M) 39.260ms
+[20.093s][info][gc] GC(91) Pause Young (Concurrent Start) (G1 Evacuation Pause) 846M->417M(901M) 37.453ms
+[20.093s][info][gc] GC(92) Concurrent Mark Cycle
+[20.528s][info][gc] GC(93) Pause Young (Normal) (G1 Evacuation Pause) 853M->431M(909M) 39.022ms
+[20.636s][info][gc] GC(92) Pause Remark 538M->538M(909M) 5.898ms
+[20.786s][info][gc] GC(92) Pause Cleanup 722M->722M(909M) 0.229ms
+[20.786s][info][gc] GC(92) Concurrent Mark Cycle 693.530ms
+[20.937s][info][gc] GC(94) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 861M->445M(916M) 37.774ms
+[21.314s][info][gc] GC(95) Pause Young (Mixed) (G1 Evacuation Pause) 868M->454M(1016M) 40.266ms
+[21.787s][info][gc] GC(96) Pause Young (Normal) (G1 Evacuation Pause) 962M->470M(1018M) 38.442ms
+[22.221s][info][gc] GC(97) Pause Young (Normal) (G1 Evacuation Pause) 965M->485M(1022M) 39.734ms
+[22.647s][info][gc] GC(98) Pause Young (Concurrent Start) (G1 Evacuation Pause) 969M->499M(1027M) 41.072ms
+[22.647s][info][gc] GC(99) Concurrent Mark Cycle
+[23.113s][info][gc] GC(100) Pause Young (Normal) (G1 Evacuation Pause) 974M->514M(1052M) 41.676ms
+[23.291s][info][gc] GC(99) Pause Remark 704M->704M(1052M) 4.509ms
+[23.468s][info][gc] GC(99) Pause Cleanup 923M->923M(1052M) 0.270ms
+[23.469s][info][gc] GC(99) Concurrent Mark Cycle 822.505ms
+[23.567s][info][gc] GC(101) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 997M->528M(1056M) 40.560ms
+[23.992s][info][gc] GC(102) Pause Young (Mixed) (G1 Evacuation Pause) 1000M->539M(1061M) 41.669ms
+[24.415s][info][gc] GC(103) Pause Young (Concurrent Start) (G1 Evacuation Pause) 1006M->553M(1064M) 39.255ms
+[24.415s][info][gc] GC(104) Concurrent Mark Cycle
+[24.877s][info][gc] GC(105) Pause Young (Normal) (G1 Evacuation Pause) 1008M->567M(1067M) 40.006ms
+[25.135s][info][gc] GC(104) Pause Remark 845M->845M(1067M) 4.511ms
+[25.309s][info][gc] GC(106) Pause Young (Normal) (G1 Evacuation Pause) 1011M->581M(1068M) 38.041ms
+[25.369s][info][gc] GC(104) Pause Cleanup 654M->654M(1068M) 0.256ms
+[25.371s][info][gc] GC(104) Concurrent Mark Cycle 956.055ms
+[25.697s][info][gc] GC(107) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 1013M->594M(1068M) 37.274ms
+[26.073s][info][gc] GC(108) Pause Young (Mixed) (G1 Evacuation Pause) 1013M->604M(1143M) 39.906ms
+[26.516s][info][gc] GC(109) Pause Young (Normal) (G1 Evacuation Pause) 1084M->619M(1143M) 37.777ms
+[26.927s][info][gc] GC(110) Pause Young (Normal) (G1 Evacuation Pause) 1084M->633M(1143M) 37.936ms
+[27.327s][info][gc] GC(111) Pause Young (Concurrent Start) (G1 Evacuation Pause) 1084M->646M(1143M) 37.705ms
+[27.327s][info][gc] GC(112) Concurrent Mark Cycle
+[27.777s][info][gc] GC(113) Pause Young (Normal) (G1 Evacuation Pause) 1084M->660M(1157M) 39.984ms
+[28.170s][info][gc] GC(112) Pause Remark 1079M->1079M(1157M) 4.484ms
+[28.223s][info][gc] GC(114) Pause Young (Normal) (G1 Evacuation Pause) 1097M->673M(1157M) 37.118ms
+[28.437s][info][gc] GC(112) Pause Cleanup 931M->931M(1157M) 0.303ms
+[28.438s][info][gc] GC(112) Concurrent Mark Cycle 1110.700ms
+[28.609s][info][gc] GC(115) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 1097M->686M(1157M) 36.728ms
+[28.983s][info][gc] GC(116) Pause Young (Mixed) (G1 Evacuation Pause) 1097M->695M(1157M) 37.604ms
+[29.342s][info][gc] GC(117) Pause Young (Concurrent Start) (G1 Evacuation Pause) 1097M->707M(1157M) 34.818ms
+[29.342s][info][gc] GC(118) Concurrent Mark Cycle
+2026-12-28T21:03:25.944Z  INFO 1 --- [           main] com.example.demo.DataSeeder              : seed done: 2000000 rows in 23924 ms
+[30.652s][info][gc] GC(118) Pause Remark 948M->948M(1247M) 5.544ms
+[31.035s][info][gc] GC(118) Pause Cleanup 1007M->1007M(1247M) 0.330ms
+[31.036s][info][gc] GC(118) Concurrent Mark Cycle 1693.873ms
+[31.716s][info][gc] GC(119) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 1177M->1000M(1424M) 282.928ms
+[32.680s][info][gc] GC(120) Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1284M->1320M(1434M) 281.544ms
+[32.743s][info][gc] GC(121) Pause Young (Concurrent Start) (G1 Humongous Allocation) 1322M->1322M(1434M) 51.146ms
+[32.743s][info][gc] GC(122) Concurrent Mark Cycle
+[33.017s][info][gc] GC(123) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 1406M->1433M(1434M) 60.541ms
+[34.103s][info][gc] GC(124) Pause Full (G1 Compaction Pause) 1433M->1131M(1434M) 1086.012ms
+[34.109s][info][gc] GC(122) Concurrent Mark Cycle 1366.108ms
+[34.415s][info][gc] GC(125) Pause Young (Concurrent Start) (G1 Humongous Allocation) 1234M->1205M(1434M) 55.410ms
+[34.416s][info][gc] GC(126) Concurrent Mark Cycle
+[35.000s][info][gc] GC(127) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 1354M->1389M(1434M) 121.062ms
+[35.237s][info][gc] GC(128) Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 1433M->1433M(1434M) 79.730ms
+[36.381s][info][gc] GC(129) Pause Full (G1 Compaction Pause) 1433M->1294M(1434M) 1143.326ms
+[36.381s][info][gc] GC(126) Concurrent Mark Cycle 1965.685ms
+[36.841s][info][gc] GC(130) Pause Young (Concurrent Start) (G1 Humongous Allocation) 1307M->1300M(1434M) 9.226ms
+[36.841s][info][gc] GC(131) Concurrent Mark Cycle
+[37.684s][info][gc] GC(132) Pause Young (Normal) (G1 Humongous Allocation) (Evacuation Failure) 1419M->1428M(1434M) 189.803ms
+[39.060s][info][gc] GC(133) Pause Full (G1 Compaction Pause) 1428M->1003M(1434M) 1375.216ms
+[39.060s][info][gc] GC(131) Concurrent Mark Cycle 2219.318ms
+[39.160s][info][gc] GC(134) Pause Young (Concurrent Start) (G1 Humongous Allocation) 1019M->1020M(1434M) 7.903ms
+[39.160s][info][gc] GC(135) Concurrent Mark Cycle
+2026-12-28T21:03:36.318Z  INFO 1 --- [           main] com.example.demo.DataSeeder              : boot complete: 2000000 indexed; total 34298 ms
+[41.856s][info][gc] GC(135) Pause Remark 1059M->1051M(1434M) 5.061ms
+[44.435s][info][gc] GC(135) Pause Cleanup 1061M->1061M(1434M) 0.291ms
+[44.436s][info][gc] GC(135) Concurrent Mark Cycle 5276.031ms
+[103.322s][info][gc] GC(136) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 1277M->1043M(1434M) 17.487ms

@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Cold-start benchmark, support stack - image repositories and the automatic delete timer. Costs next to nothing.
+Parameters:
+  ClusterStack: { Type: String, Default: coldstart-bench }
+  DeleteAt: { Type: String, Description: "UTC time to delete the cluster stack, as yyyy-mm-ddThh:mm:ss" }
+Resources:
+  RepoController: { Type: "AWS::ECR::Repository", Properties: { RepositoryName: startup-cpu-boost, EmptyOnDelete: true } }
+  RepoJava: { Type: "AWS::ECR::Repository", Properties: { RepositoryName: springboot-demo, EmptyOnDelete: true } }
+  RepoPython: { Type: "AWS::ECR::Repository", Properties: { RepositoryName: spacy-ai, EmptyOnDelete: true } }
+  RepoDriver: { Type: "AWS::ECR::Repository", Properties: { RepositoryName: bench-driver, EmptyOnDelete: true } }
+  # Used by CloudFormation to delete the cluster stack when the timer fires.
+  DeleteRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: cloudformation.amazonaws.com }, Action: "sts:AssumeRole" }]
+      ManagedPolicyArns: ["arn:aws:iam::aws:policy/AdministratorAccess"]
+  TimerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: "sts:AssumeRole"
+            Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } }
+      Policies:
+        - PolicyName: delete-one-stack
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: "cloudformation:DeleteStack"
+                Resource: !Sub "arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${ClusterStack}/*"
+              - Effect: Allow
+                Action: "iam:PassRole"
+                Resource: !GetAtt DeleteRole.Arn
+  Timer:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Description: Deletes the benchmark cluster even if nobody is watching
+      ScheduleExpression: !Sub "at(${DeleteAt})"
+      FlexibleTimeWindow: { Mode: "OFF" }
+      Target:
+        Arn: arn:aws:scheduler:::aws-sdk:cloudformation:deleteStack
+        RoleArn: !GetAtt TimerRole.Arn
+        Input: !Sub '{"StackName":"${ClusterStack}","RoleARN":"${DeleteRole.Arn}"}'
+        RetryPolicy: { MaximumRetryAttempts: 20, MaximumEventAgeInSeconds: 7200 }
